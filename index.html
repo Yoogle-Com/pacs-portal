@@ -141,27 +141,33 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--tint)}
 const API_URL = "https://script.google.com/macros/s/AKfycbypZHfub6yua1ZM7_Z1RK37pwH_TBrs2v-0PdYTT93NDY9QQl50qctjgr7hIs1vGok/exec";
 const API_OK = /^https:\/\/script\.google(usercontent)?\.com\//.test(API_URL);
 
-/* ============ 2. बैंक शाखा एवं शाखा-वार 126 PACS की मास्टर सूची ============ */
+/* ============ 2. बैंक शाखा एवं शाखा-वार 149 PACS की मास्टर सूची ============ */
 const BRANCH_PACS = {
-  "धरसींवा": ["सोण्ड्रा", "गिरौद", "देवरी", "पंडरभट्ठा", "कुम्हारी", "धरसींवा", "कुंरा", "मोहदी"],
+  "धरसींवा": ["सोण्ड्रा", "गिरौद", "देवरी", "पंडरभट्ठा", "कुम्हारी", "धरसींवा", "परसतराई", "कुंरा", "मोहदी"],
   "गंजरायपुर": ["धरमपुरा", "टेकारी", "तुलसी", "दोदेकला", "कचना", "गुमा", "उरला"],
   "भाठागांव": ["भाठागांव", "माना", "टाटीबंध", "दतरेगा", "सेजबहार"],
-  "सिलयारी": ["मलौद", "सिलयारी", "नगरगांव", "सारागांव", "मढ़ी", "बरतोरी", "खौना", "रायखेडा", "किरना"],
-  "आरंग": ["भानसोज", "फरफौद", "मोखला", "लखौली", "गौरभाठ", "भलेरा", "भिलाई", "गोईदा", "देवरी", "बाना", "गूल्लू", "चपरीद", "रींवा", "जरौद", "खमतराई", "आरंग", "पंधी"],
-  "मंदिरहसौद": ["गोढी", "टेकारी", "खुटेरी", "मंदिरहसौद", "बरौदा", "पलौद", "गनौद"],
-  "चंदखुरी": ["पचेडा", "नरदहा", "नारा", "खौली", "नगपुरा", "मुनरेठी"],
-  "भैंसा": ["भैंसा", "खोरसी", "कोसरंगी", "देवरतिल्दा", "संकरी", "कोरासी", "अमसेना", "अमोदी", "सेमरिया", "चिखली", "भंडार"],
-  "अभनपुर": ["सिवनी", "पचेडा", "केन्द्री", "बेन्द्री", "अभनपुर", "नाहनाचण्डी", "सकरी"],
-  "खोरपा": ["खिलौरा", "रवेली", "परसदा", "टिकारी", "खोरपा", "सारखी", "ढोन्डरा"],
-  "नवापारा": ["पोड़", "सुन्दरकेरा", "कठिया", "बंजारी", "तामासिवनी", "तोरला", "चापाझर", "टीला", "नवापारा", "पटेवा", "मानिकचौरी", "जामगांव", "पिपरौद"],
-  "तिल्दा": ["तिल्दा", "कठिया", "टण्डवा", "छतौद", "तोहड़ा", "सरफोगा", "मोहरेगा", "चांपा", "देवरी", "भिभौरी", "बिलाडी"],
-  "तरपोंगी": ["मोहदा", "खैरखुट", "सरोरा", "सांकरा"],
+  "सिलयारी": ["मलौद", "कुकेरा", "सिलयारी", "पथरी", "नगरगांव", "माढर", "सारागांव", "पवनी", "मढ़ी", "बरतोरी", "खौना", "रायखेडा", "किरना"],
+  "आरंग": ["भानसोज", "मालीडीह", "फरफौद", "बोहारडीह", "मोखला", "चरौदा", "लखौली", "गौरभाठ", "भलेरा", "भिलाई", "गोईदा", "देवरी", "अकोलीकला", "बाना", "बनरसी", "गूल्लू", "चपरीद", "समोदा", "रींवा", "जरौद", "खमतराई", "आरंग", "अमेठी", "पंधी"],
+  "मंदिरहसौद": ["गोढी", "तोडगांव", "टेकारी", "खुटेरी", "मंदिरहसौद", "बरौदा", "पलौद", "गनौद"],
+  "चंदखुरी": ["पचेडा", "नरदहा", "नारा", "खौली", "नगपुरा", "मुनगी", "मुनरेठी"],
+  "भैंसा": ["भैंसा", "खोरसी", "कोसरंगी", "देवरतिल्दा", "संकरी", "कोरासी", "अमसेना", "अमोदी", "सेमरिया", "चिखली", "भंडार", "सेजा"],
+  "अभनपुर": ["सिवनी", "पचेडा", "केन्द्री", "बकतरा", "बेन्द्री", "अभनपुर", "नाहनाचण्डी", "सकरी"],
+  "खोरपा": ["खिलौरा", "रवेली", "परसदा", "टिकारी", "खोरपा", "भरेगा", "सारखी", "ढोन्डरा"],
+  "नवापारा": ["पोड़", "सुन्दरकेरा", "कठिया", "बंजारी", "तामासिवनी", "तोरला", "चापाझर", "टीला", "नवापारा", "पटेवा", "मानिकचौरी", "हसदा", "जामगांव", "उमरपोटी", "पिपरौद"],
+  "तिल्दा": ["तिल्दा", "तुलसी", "कठिया", "टण्डवा", "छतौद", "तोहड़ा", "सरफोगा", "मोहरेगा", "चांपा", "देवरी", "भिभौरी", "बिलाडी", "मोहगांव"],
+  "तरपोंगी": ["मोहदा", "खैरखुट", "सरोरा", "भुरसुदा", "सांकरा", "भूमिया"],
   "खरोरा": ["बेलदारसिवनी", "बुडेरा", "कुम्हारी", "बंगोली", "पंचरी", "छडिया", "बुड़ेनी", "कनकी", "फरहदा", "खरोरा", "मांठ", "अडसेना", "गनियारी", "असौदा"]
 };
 const BRANCHES = Object.keys(BRANCH_PACS);
 const BANK_BRANCHES = [...BRANCHES.map(b => "JSKB Raipur " + b), "अन्य बैंक"];
 const ALL_BRANCH_PACS = BRANCHES.flatMap(b => BRANCH_PACS[b].map(p => ({branch: b, pacs: p})));
 const PACS_LIST = ALL_BRANCH_PACS.map(x => `${x.branch} → ${x.pacs}`);
+function pacsPass(branch, pacs){
+  const h = hkey(branch + "|" + pacs);
+  let n = 0;
+  for(let i=0;i<h.length;i++) n = (n * 31 + h.charCodeAt(i)) % 90000;
+  return "PACS@" + String(10000 + n);
+}
 const POSTS = [
   "समिति प्रबंधक (बैंक संवर्ग / Cadre)",
   "प्रभारी समिति प्रबंधक",
@@ -328,13 +334,15 @@ function toast(m, ms=3500){
 
 /* ============ 4. एप्लिकेशन स्टेट ============ */
 let view = location.hash === "#dashboard" ? "dash" : "form";
+let pacsAuth = (() => { try{ return JSON.parse(sessionStorage.getItem("pacs_auth")); }catch(e){ return null; } })();
+let pacsMode = "form", pacsRows = [], pacsLoading = false;
 let step = 0, ans = {status:"सक्रिय / कार्यरत"}, errs = {}, dupWarn = null, busy = false, doneRef = null;
 let unlocked = ss.get("pacs_unl") === "1", pw = ss.get("pacs_pw") || "", demo = false;
 let rows = [], loaded = false, pollT = null, dashTab = "sum", lastSync = null;
 const F = {branch:"", pacs:"", post:"", emp_type:"", status:"", sal_status:"", edu:"", q:"", page:0, sk:"ts", sd:-1};
 
-const DK = "pacs_emp_draft_v1";
-const QK = "pacs_emp_queue_v1";
+const DK = "pacs_emp_draft_v2";
+const QK = "pacs_emp_queue_v2";
 const getQ = () => ls.get(QK) || [];
 const setQ = q => ls.set(QK, q);
 
@@ -366,33 +374,154 @@ function render(){
   else { renderDash(); if(unlocked && !demo) startPoll(); }
 }
 
-/* ============ 6. प्रपत्र (FORM) ============ */
+/* ============ 6. प्रपत्र एवं PACS लॉगिन गेट ============ */
 function visQ(p){ return Q.filter(q => q.p === p && (!q.show || q.show(ans))); }
 
+async function loadPacsRows(){
+  if(!API_OK || !pacsAuth) return;
+  pacsLoading = true;
+  try{
+    const j = await api("pacs_list", {branch: pacsAuth.branch, pacs: pacsAuth.pacs}, 25000);
+    pacsRows = (j.rows || []).sort((a,b) => b.ts - a.ts);
+  }catch(e){}
+  pacsLoading = false;
+}
+
+function renderPacsLogin(){
+  const selB = ss.get("lg_b") || "";
+  const pList = BRANCH_PACS[selB] || [];
+  app.innerHTML = `
+    <div class="card" style="max-width:680px;margin:10px auto;padding:28px">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+        <div class="logo" style="background:linear-gradient(135deg,var(--pr),var(--pr2));color:#fff;width:48px;height:48px;font-size:16px">PACS</div>
+        <div>
+          <h2 style="margin:0">PACS कर्मचारी डेटा संग्रहण पोर्टल — जिला रायपुर</h2>
+          <small class="mu">सहायक पंजीयक (AR) कार्यालय · सहकारी संस्थाएँ · छत्तीसगढ़ शासन</small>
+        </div>
+      </div>
+      <div class="warn info" style="margin-bottom:18px;line-height:1.6">
+        <b>पोर्टल परिचय:</b> इस पोर्टल के माध्यम से जिले की सभी <b>14 बैंक शाखाओं</b> एवं <b>149 PACS समितियों</b> में कार्यरत समस्त कर्मचारियों की संपूर्ण सेवा, शैक्षणिक, वेतन व PDS दुकान संबंधी जानकारी संकलित की जा रही है। प्रत्येक समिति अपने <b>यूनिक पासवर्ड</b> से लॉगिन कर केवल अपनी समिति के कर्मचारियों का विवरण दर्ज एवं समीक्षा (Review) कर सकती है।
+      </div>
+      <div class="f">
+        <label for="lg-branch">1. जिला सहकारी केंद्रीय बैंक मर्या. रायपुर शाखा चुनें <span class="req">*</span></label>
+        <select id="lg-branch">
+          <option value="">-- बैंक शाखा चुनें (14 शाखाएँ) --</option>
+          ${BRANCHES.map(b=>`<option value="${esc(b)}" ${selB===b?"selected":""}>${esc(b)}</option>`).join("")}
+        </select>
+      </div>
+      <div class="f">
+        <label for="lg-pacs">2. अपनी PACS / समिति चुनें <span class="req">*</span></label>
+        <select id="lg-pacs" ${pList.length?"":"disabled"}>
+          <option value="">${pList.length ? `-- ${esc(selB)} शाखा की समिति चुनें (${pList.length}) --` : "-- पहले ऊपर बैंक शाखा चुनें --"}</option>
+          ${pList.map(p=>`<option value="${esc(p)}">${esc(p)}</option>`).join("")}
+        </select>
+      </div>
+      <div class="f">
+        <label for="lg-pw">3. समिति का यूनिक पासवर्ड दर्ज करें <span class="req">*</span></label>
+        <input type="password" id="lg-pw" placeholder="अपनी PACS का यूनिक पासवर्ड लिखें">
+      </div>
+      <button class="btn" id="lg-go" style="width:100%;padding:13px;font-size:15px">समिति पोर्टल खोलें →</button>
+    </div>`;
+
+  $("#lg-branch").onchange = e => { ss.set("lg_b", e.target.value); renderPacsLogin(); };
+  $("#lg-go").onclick = async () => {
+    const b = $("#lg-branch").value.trim();
+    const p = $("#lg-pacs").value.trim();
+    const pass = $("#lg-pw").value.trim();
+    if(!b || !p) return toast("कृपया पहले बैंक शाखा और PACS चुनें");
+    if(!pass) return toast("कृपया समिति का यूनिक पासवर्ड दर्ज करें");
+    if(pass !== pacsPass(b, p)) return toast("गलत समिति पासवर्ड! कृपया सही पासवर्ड दर्ज करें।");
+    pacsAuth = {branch: b, pacs: p};
+    ss.set("pacs_auth", JSON.stringify(pacsAuth));
+    ans.branch = b; ans.pacs = p;
+    pacsMode = "form";
+    await loadPacsRows();
+    renderForm();
+  };
+  $("#lg-pw").onkeydown = e => { if(e.key==="Enter") $("#lg-go").click(); };
+}
+
 function renderForm(){
+  if(!pacsAuth){ renderPacsLogin(); return; }
+  ans.branch = pacsAuth.branch;
+  ans.pacs = pacsAuth.pacs;
+
+  const topBar = `
+    <div class="card" style="margin-bottom:16px;padding:14px 18px;border-left:5px solid var(--ok)">
+      <div class="row sp">
+        <div>
+          <small class="mu">लॉगिन की गई समिति (सुरक्षित सत्र)</small>
+          <div style="font-size:17px;font-weight:700;color:var(--pr)">🏢 ${esc(pacsAuth.branch)} शाखा → ${esc(pacsAuth.pacs)} PACS</div>
+        </div>
+        <div class="row">
+          <button class="btn sm ${pacsMode==='form'?'':'g'}" id="pm-form">📝 नया कर्मचारी भरें</button>
+          <button class="btn sm ${pacsMode==='review'?'':'g'}" id="pm-rev">👁️ दर्ज प्रविष्टियाँ देखें (${pacsRows.length})</button>
+          <button class="btn sm g" id="pacs-out" style="color:var(--er)">लॉगआउट</button>
+        </div>
+      </div>
+    </div>`;
+
+  if(pacsMode === "review"){
+    app.innerHTML = topBar + `
+      <div class="card">
+        <div class="row sp" style="margin-bottom:12px">
+          <div>
+            <h2 style="margin:0">समिति की दर्ज प्रविष्टियाँ (Review)</h2>
+            <small class="mu">${esc(pacsAuth.branch)} → ${esc(pacsAuth.pacs)} में कुल <b>${pacsRows.length}</b> कर्मचारी दर्ज हो चुके हैं। *(सबमिट के बाद डेटा संपादन लॉक रहता है)*</small>
+          </div>
+          <button class="btn g sm" id="rev-ref">↻ रिफ्रेश</button>
+        </div>
+        <div class="tw">
+          <table>
+            <thead><tr><th>क्र.</th><th>कर्मचारी का नाम</th><th>पदनाम</th><th>नियुक्ति</th><th>मोबाइल</th><th>वेतन (₹)</th><th>दर्ज समय</th></tr></thead>
+            <tbody>
+              ${pacsRows.length ? pacsRows.map((r,i)=>`<tr data-rref="${esc(r.ref)}">
+                <td>${i+1}</td>
+                <td><b>${esc(r.emp_name)}</b><br><small class="mu">${esc(r.father_name)}</small></td>
+                <td>${esc(r.post)}</td>
+                <td>${esc(r.emp_type)}</td>
+                <td>${esc(r.mobile)}</td>
+                <td>₹${fmtN(r.salary)}</td>
+                <td>${fmtT(r.ts)}</td>
+              </tr>`).join("") : `<tr><td colspan="7" class="mu" style="text-align:center;padding:24px">${pacsLoading?"लोड हो रहा है...":"इस PACS के लिए अभी कोई कर्मचारी दर्ज नहीं हुआ है"}</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+    $("#pm-form").onclick = () => { pacsMode="form"; renderForm(); };
+    $("#pm-rev").onclick = async () => { await loadPacsRows(); renderForm(); };
+    $("#rev-ref").onclick = async () => { await loadPacsRows(); toast("सूची अपडेट हुई"); renderForm(); };
+    $("#pacs-out").onclick = () => { pacsAuth=null; pacsRows=[]; ss.del("pacs_auth"); ans={status:"सक्रिय / कार्यरत"}; step=0; ls.del(DK); renderForm(); };
+    app.querySelectorAll("tbody tr[data-rref]").forEach(tr => tr.onclick = () => openDrawer(tr.dataset.rref, pacsRows, true));
+    return;
+  }
+
   if(doneRef){
-    app.innerHTML = `<div class="card ok">
+    app.innerHTML = topBar + `<div class="card ok">
       <div class="ck">✓</div>
       <h2>कर्मचारी विवरण सफलतापूर्वक जमा हो गया!</h2>
       <p class="sub">संदर्भ क्रमांक: <b>${esc(doneRef)}</b></p>
       <p class="mu">${API_OK ? "यह डेटा लाइव Google Sheet में दर्ज हो चुका है।" : "ऑफ़लाइन/टेस्ट मोड: डेटा स्थानीय कतार में सुरक्षित है।"}</p>
       <div class="row" style="justify-content:center;margin-top:20px">
-        <button class="btn" id="new-emp">+ नया कर्मचारी जोड़ें</button>
-        <button class="btn g" id="same-pacs">इसी PACS का अगला कर्मचारी जोड़ें</button>
+        <button class="btn" id="same-pacs">+ इसी PACS का अगला कर्मचारी जोड़ें</button>
+        <button class="btn g" id="go-rev">👁️ दर्ज प्रविष्टियाँ देखें (${pacsRows.length})</button>
       </div>
     </div>`;
-    $("#new-emp").onclick = () => { doneRef=null; ans={status:"सक्रिय / कार्यरत"}; step=0; errs={}; dupWarn=null; ls.del(DK); renderForm(); };
+    $("#pm-form").onclick = () => { doneRef=null; renderForm(); };
+    $("#pm-rev").onclick = async () => { doneRef=null; pacsMode="review"; await loadPacsRows(); renderForm(); };
+    $("#pacs-out").onclick = () => { pacsAuth=null; pacsRows=[]; doneRef=null; ss.del("pacs_auth"); ans={status:"सक्रिय / कार्यरत"}; step=0; ls.del(DK); renderForm(); };
     $("#same-pacs").onclick = () => {
-      const keep = {branch:ans.branch, pacs:ans.pacs, samiti_pds_count:ans.samiti_pds_count, samiti_pds_ids:ans.samiti_pds_ids, filled_by:ans.filled_by, status:"सक्रिय / कार्यरत"};
+      const keep = {branch:pacsAuth.branch, pacs:pacsAuth.pacs, samiti_pds_count:ans.samiti_pds_count, samiti_pds_shops:ans.samiti_pds_shops, samiti_pds_ids:ans.samiti_pds_ids, filled_by:ans.filled_by, status:"सक्रिय / कार्यरत"};
       doneRef=null; ans=keep; step=0; errs={}; dupWarn=null; saveDraft(); renderForm();
     };
+    $("#go-rev").onclick = async () => { doneRef=null; pacsMode="review"; await loadPacsRows(); renderForm(); };
     return;
   }
 
   const qCount = getQ().length;
   let banner = "";
   if(!API_OK){
-    banner += `<div class="warn">⚠️ <b>Google Sheet लिंक नहीं है:</b> अभी यह फ़ॉर्म डेमो/ऑफ़लाइन मोड में है। लाइव शीट से जोड़ने के लिए <code>Code.gs</code> डिप्लॉय करके इस फ़ाइल में <code>API_URL</code> पेस्ट करें।</div>`;
+    banner += `<div class="warn">⚠️ <b>Google Sheet लिंक नहीं है:</b> अभी यह फ़ॉर्म डेमो/ऑफ़लाइन मोड में है।</div>`;
   }
   if(qCount > 0 && API_OK){
     banner += `<div class="warn info row sp"><span>ऑफ़लाइन कतार में <b>${qCount}</b> प्रविष्टियाँ प्रतीक्षारत हैं।</span><button class="btn sm" id="sync-btn">अभी सिंक करें</button></div>`;
@@ -406,6 +535,7 @@ function renderForm(){
   const fields = visQ(step).map(q => renderField(q)).join("");
 
   app.innerHTML = `
+    ${topBar}
     ${banner}
     <div class="card">
       ${stepper}
@@ -418,6 +548,9 @@ function renderForm(){
       </div>
     </div>`;
 
+  $("#pm-form").onclick = () => { pacsMode="form"; renderForm(); };
+  $("#pm-rev").onclick = async () => { pacsMode="review"; await loadPacsRows(); renderForm(); };
+  $("#pacs-out").onclick = () => { pacsAuth=null; pacsRows=[]; ss.del("pacs_auth"); ans={status:"सक्रिय / कार्यरत"}; step=0; ls.del(DK); renderForm(); };
   if($("#sync-btn")) $("#sync-btn").onclick = async () => { const n = await flushQ(); toast(n+" प्रविष्टियाँ सिंक हुईं"); renderForm(); };
   app.querySelectorAll("[data-st]").forEach(el => el.onclick = () => {
     const target = +el.dataset.st;
@@ -434,7 +567,13 @@ function renderField(q){
   const req = q.req ? `<span class="req">*</span>` : "";
   const clsErr = errs[q.id] ? "err" : "";
 
+  if(q.id === "branch" && pacsAuth){
+    return `<div class="f"><label>${q.l}</label><input type="text" value="${esc(pacsAuth.branch)}" disabled style="opacity:.85;font-weight:600"></div>`;
+  }
   if(q.t === "pacs_sel"){
+    if(pacsAuth){
+      return `<div class="f"><label>${q.l}</label><input type="text" value="${esc(pacsAuth.pacs)}" disabled style="opacity:.85;font-weight:600"></div>`;
+    }
     const list = BRANCH_PACS[ans.branch] || [];
     return `<div class="f">
       <label for="f_pacs">${q.l} ${req}</label>
@@ -749,6 +888,7 @@ async function submitForm(){
   ls.del(DK);
   doneRef = ref;
   busy = false;
+  if(pacsAuth) await loadPacsRows();
   renderForm();
 }
 
@@ -786,7 +926,7 @@ function renderDash(){
       <p class="sub">लाइव Google Sheet डेटा देखने के लिए पासवर्ड दर्ज करें।</p>
       <div class="f">
         <label for="pw-in">पासवर्ड</label>
-        <input type="password" id="pw-in" placeholder="पासवर्ड दर्ज करें (डिफ़ॉल्ट: pacs#2026)">
+        <input type="password" id="pw-in" placeholder="HO पासवर्ड दर्ज करें">
       </div>
       <div class="row sp">
         <button class="btn" id="pw-go">लॉगिन करें</button>
@@ -835,6 +975,7 @@ function renderDash(){
       <button class="${dashTab==='live'?'on':''}" data-tab="live">🏢 शाखा व PACS लाइव रिपोर्ट</button>
       <button class="${dashTab==='dir'?'on':''}" data-tab="dir">👥 कर्मचारी सूची (${filt.length})</button>
       <button class="${dashTab==='cov'?'on':''}" data-tab="cov">📋 PACS कवरेज व लंबित (${PACS_LIST.length})</button>
+      <button class="${dashTab==='pwds'?'on':''}" data-tab="pwds">🔑 PACS पासवर्ड (${PACS_LIST.length})</button>
     </div>
 
     <div id="dash-body"></div>
@@ -849,7 +990,44 @@ function renderDash(){
   if(dashTab === "sum") renderSummary(body, R);
   else if(dashTab === "live") renderBranchPacsReport(body, R);
   else if(dashTab === "dir") renderDirectory(body, R, filt);
-  else renderCoverage(body, R);
+  else if(dashTab === "cov") renderCoverage(body, R);
+  else renderPasswords(body);
+}
+
+function renderPasswords(el){
+  el.innerHTML = `
+    <div class="card">
+      <div class="row sp" style="margin-bottom:12px">
+        <div>
+          <h3 style="margin:0">सभी 149 PACS समितियों के यूनिक पासवर्ड</h3>
+          <small class="mu">प्रत्येक समिति को केवल उसका पासवर्ड साझा करें ताकि कोई दूसरी समिति डेटा न देख या भर सके।</small>
+        </div>
+        <button class="btn sm" id="pwd-csv">⬇ पासवर्ड सूची CSV डाउनलोड</button>
+      </div>
+      <div class="fg" style="max-width:520px">
+        <div><label>शाखा फ़िल्टर</label><select id="pb"><option value="">सभी शाखाएँ</option>${BRANCHES.map(b=>`<option ${F.branch===b?'selected':''}>${esc(b)}</option>`).join("")}</select></div>
+        <div><label>समिति खोजें</label><input type="text" id="pq" placeholder="PACS नाम लिखें..."></div>
+      </div>
+      <div class="tw" style="max-height:480px;overflow-y:auto">
+        <table>
+          <thead><tr><th>क्र.</th><th>बैंक शाखा</th><th>PACS समिति</th><th>यूनिक पासवर्ड</th></tr></thead>
+          <tbody id="pwd-tb"></tbody>
+        </table>
+      </div>
+    </div>`;
+
+  const draw = () => {
+    const b = $("#pb").value, q = ($("#pq").value||"").toLowerCase();
+    const list = ALL_BRANCH_PACS.filter(x => (!b || x.branch===b) && (!q || x.pacs.toLowerCase().includes(q) || x.branch.toLowerCase().includes(q)));
+    $("#pwd-tb").innerHTML = list.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.branch)}</td><td><b>${esc(x.pacs)}</b></td><td><code style="background:var(--tint);padding:3px 8px;border-radius:6px;font-weight:700;color:var(--pr)">${esc(pacsPass(x.branch,x.pacs))}</code></td></tr>`).join("");
+  };
+  draw();
+  $("#pb").onchange = draw;
+  $("#pq").oninput = draw;
+  $("#pwd-csv").onclick = () => {
+    const csv = "\uFEFFक्र.,बैंक शाखा,PACS समिति,यूनिक पासवर्ड\n" + ALL_BRANCH_PACS.map((x,i)=>`${i+1},"${x.branch}","${x.pacs}","${pacsPass(x.branch,x.pacs)}"`).join("\n");
+    dl("pacs-unique-passwords-149.csv", csv);
+  };
 }
 
 function renderBranchPacsReport(el, R){
@@ -893,7 +1071,7 @@ function renderBranchPacsReport(el, R){
       </div>
       <div class="tw">
         <table>
-          <thead><tr><th>बैंक शाखा</th><th>PACS समिति</th><th>दर्ज कर्मचारी</th><th>पदनाम सारांश</th><th>मासिक वेतन (₹)</th><th>अंतिम सबमिशन</th></tr></thead>
+          <thead><tr><th>बैंक शाखा</th><th>PACS समिति</th><th>दर्ज कर्मचारी</th><th>पदनाम सारांश</th><th>मासिक वेतन (₹)</th><th>अंतिम सबमिशन</th>${!demo?"<th>कार्रवाई</th>":""}</tr></thead>
           <tbody>
             ${pRows.length ? pRows.map(x => `<tr data-bp="${esc(x.branch)}||${esc(x.pacs)}">
               <td><b>${esc(x.branch)}</b></td>
@@ -902,7 +1080,8 @@ function renderBranchPacsReport(el, R){
               <td style="white-space:normal;max-width:260px">${esc([...x.posts].join(", "))}</td>
               <td>₹${fmtN(x.sal)}</td>
               <td>${fmtT(x.lastTs)}</td>
-            </tr>`).join("") : `<tr><td colspan="6" class="mu" style="text-align:center;padding:24px">अभी कोई सबमिशन प्राप्त नहीं हुआ है</td></tr>`}
+              ${!demo?`<td><button class="btn danger sm" data-delpacs="${esc(x.branch)}||${esc(x.pacs)}" style="padding:4px 10px;font-size:12px">🗑️ पूरा PACS हटाएँ</button></td>`:""}
+            </tr>`).join("") : `<tr><td colspan="${demo?6:7}" class="mu" style="text-align:center;padding:24px">अभी कोई सबमिशन प्राप्त नहीं हुआ है</td></tr>`}
           </tbody>
         </table>
       </div>
@@ -914,6 +1093,17 @@ function renderBranchPacsReport(el, R){
     renderDash();
   });
   if($("#clr-b")) $("#clr-b").onclick = () => { F.branch = ""; renderDash(); };
+  el.querySelectorAll("[data-delpacs]").forEach(btn => btn.onclick = async (e) => {
+    e.stopPropagation();
+    const [b, p] = btn.dataset.delpacs.split("||");
+    if(!confirm(`क्या आप वाकई "${b} → ${p}" PACS के सभी कर्मचारियों का डेटा स्थायी रूप से हटाना चाहते हैं?`)) return;
+    try{
+      const j = await api("delete_pacs", {pw, branch:b, pacs:p}, 35000);
+      toast(`${p} PACS की ${j.count||0} प्रविष्टियाँ हटा दी गईं`);
+      await fetchRows();
+      renderDash();
+    }catch(err){ toast("हटाने में त्रुटि हुई"); }
+  });
   el.querySelectorAll("tbody tr[data-bp]").forEach(tr => tr.onclick = () => {
     const [b, p] = tr.dataset.bp.split("||");
     F.branch = b; F.pacs = p; dashTab = "dir"; renderDash();
@@ -1058,7 +1248,7 @@ function renderCoverage(el, R){
   };
 }
 
-function openDrawer(ref, R){
+function openDrawer(ref, R, readOnly=false){
   const r = R.find(x => x.ref === ref);
   if(!r) return;
   const photos = (Array.isArray(r.photos)?r.photos:[]).map((id,i)=>`<a href="https://drive.google.com/file/d/${id}/view" target="_blank" class="btn g sm">फोटो ${i+1} देखें ↗</a>`).join(" ");
@@ -1078,7 +1268,7 @@ function openDrawer(ref, R){
       <p class="mu">संदर्भ: <b>${esc(r.ref)}</b> · दर्ज समय: ${fmtT(r.ts)}${r.doj?` · सेवा अवधि: <b>${esc(calcService(r.doj))}</b>`:""}</p>
       ${(photos || docs || cdocs) ? `<div class="row" style="margin-bottom:12px">${photos} ${docs} ${cdocs}</div>` : ""}
       ${items}
-      ${!demo ? `<div class="row sp" style="margin-top:18px"><button class="btn danger sm" id="dr-del">प्रविष्टि हटाएँ</button></div>` : ""}
+      ${(!demo && !readOnly) ? `<div class="row sp" style="margin-top:18px"><button class="btn danger sm" id="dr-del">प्रविष्टि हटाएँ</button></div>` : ""}
     </div>
   </div>`;
 
@@ -1097,10 +1287,59 @@ function openDrawer(ref, R){
 }
 
 function exportCSV(filt){
-  const cols = Q.filter(q => q.t !== "photo" && q.t !== "doc" && q.t !== "coop_doc");
-  const head = ["संदर्भ", "दर्ज समय", ...cols.map(c => c.l)].map(h => `"${h.replace(/"/g,'""')}"`).join(",");
-  const body = filt.map(r => [r.ref, fmtT(r.ts), ...cols.map(c => c.t === "pds_shops" ? (r.samiti_pds_ids ?? "") : c.t === "vikreta_shop" ? (r.pds_shop_name ? `${r.pds_shop_name} (${r.pds_shop_id||""})` : "") : (r[c.id] ?? ""))].map(v => `"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n");
-  dl(`pacs-employees-${new Date().toISOString().slice(0,10)}.csv`, "\uFEFF" + head + "\n" + body);
+  const driveLinks = arr => (Array.isArray(arr) ? arr : []).map(id => `https://drive.google.com/file/d/${id}/view`).join(" | ");
+  const cols = [
+    ["संदर्भ क्रमांक", r=>r.ref],
+    ["दर्ज समय", r=>fmtT(r.ts)],
+    ["बैंक शाखा", r=>r.branch],
+    ["PACS समिति", r=>r.pacs],
+    ["कुल PDS दुकान संख्या", r=>r.samiti_pds_count],
+    ["PDS दुकानों का विवरण", r=>r.samiti_pds_ids],
+    ["पदनाम", r=>r.post],
+    ["विक्रेता PDS दुकान नाम", r=>r.pds_shop_name],
+    ["विक्रेता PDS दुकान ID", r=>r.pds_shop_id],
+    ["नियुक्ति प्रकार", r=>r.emp_type],
+    ["कार्यरत स्थिति", r=>r.status],
+    ["कर्मचारी का पूरा नाम", r=>r.emp_name],
+    ["पिता / पति का नाम", r=>r.father_name],
+    ["जन्म तिथि", r=>r.dob],
+    ["लिंग", r=>r.gender],
+    ["वर्ग / श्रेणी", r=>r.caste],
+    ["मोबाइल नंबर", r=>r.mobile],
+    ["वैकल्पिक मोबाइल", r=>r.alt_mobile],
+    ["आधार नंबर", r=>r.aadhaar],
+    ["पैन नंबर", r=>r.pan],
+    ["पूरा पता", r=>r.address],
+    ["प्रथम नियुक्ति तिथि", r=>r.doj],
+    ["कुल सेवा अवधि", r=>calcService(r.doj)],
+    ["अतिरिक्त प्रभार", r=>r.extra_charge],
+    ["अतिरिक्त प्रभार समिति", r=>r.extra_pacs],
+    ["पूर्व में अन्य PACS कार्य", r=>r.prev_pacs_yn],
+    ["पूर्व PACS का नाम", r=>r.prev_pacs_name],
+    ["विभागीय जाँच / निलंबन", r=>r.inquiry],
+    ["जाँच विवरण", r=>r.inquiry_det],
+    ["उच्चतम शैक्षणिक योग्यता", r=>r.edu],
+    ["कंप्यूटर योग्यता", r=>r.comp_edu],
+    ["सहकारी प्रशिक्षण", r=>r.coop_train],
+    ["सहकारी प्रशिक्षण प्रमाण पत्र लिंक", r=>driveLinks(r.coop_docs)],
+    ["वर्तमान मासिक वेतन (₹)", r=>r.salary],
+    ["पे स्लिप / पासबुक लिंक", r=>driveLinks(r.docs)],
+    ["वेतन भुगतान स्थिति", r=>r.sal_status],
+    ["लंबित माह", r=>r.sal_pending_m],
+    ["अंतिम वेतन भुगतान", r=>r.last_sal_date],
+    ["बैंक का नाम व शाखा", r=>r.bank_name],
+    ["बैंक खाता क्रमांक", r=>r.acc_no],
+    ["IFSC कोड", r=>r.ifsc],
+    ["EPF / PF लागू", r=>r.epf],
+    ["UAN / PF नंबर", r=>r.uan],
+    ["ESIC / बीमा लागू", r=>r.esic],
+    ["कर्मचारी फोटो लिंक", r=>driveLinks(r.photos)],
+    ["जानकारी भरने वाला", r=>r.filled_by],
+    ["विशेष टिप्पणी", r=>r.remarks]
+  ];
+  const head = cols.map(c => `"${c[0].replace(/"/g,'""')}"`).join(",");
+  const body = filt.map(r => cols.map(c => `"${String(c[1](r)??"").replace(/"/g,'""')}"`).join(",")).join("\n");
+  dl(`pacs-employees-complete-${new Date().toISOString().slice(0,10)}.csv`, "\uFEFF" + head + "\n" + body);
 }
 
 function dl(name, data){
@@ -1131,6 +1370,7 @@ function demoRows(){
 (function init(){
   const d = ls.get(DK);
   if(d && d.ans){ ans = d.ans; step = d.step || 0; }
+  if(pacsAuth) loadPacsRows().then(()=>{ if(view==="form" && pacsMode==="review") renderForm(); });
   render();
   if(API_OK) flushQ();
 })();
