@@ -44,6 +44,14 @@
 
   const BARDANA_COLS = 12;
 
+  const EXTRA_FIELDS = [
+    "rakbaSamarpanCount", "rakbaSamarpanArea",
+    "totalRegFarmers", "totalRegArea",
+    "lastYearRegFarmers", "lastYearRegArea",
+    "kccIssCount", "kccIssAmount",
+    "millerTransAmt", "sanghTransAmt", "shortageCal"
+  ];
+
   let session = {
     role: null,   // 'pacs' | 'branch'
     branch: null, // { id, name, pacsList, branchPassword }
@@ -512,6 +520,12 @@
       table10.push(row);
     }
 
+    const extra = {};
+    EXTRA_FIELDS.forEach((k) => {
+      const el = document.getElementById(`ext_${k}`);
+      extra[k] = el ? numVal(el.value) : 0;
+    });
+
     return {
       branchId: session.branch.id,
       branchName: session.branch.name,
@@ -525,6 +539,7 @@
       fin,
       table9,
       table10,
+      extra,
       hasPdf: Boolean(pendingPdfUpload) || Boolean(getLocalPdf(session.branch.id, document.getElementById("entryDate").value, session.pacs.id)),
       updatedAt: new Date().toISOString()
     };
@@ -574,6 +589,15 @@
               document.querySelector(`.t10-input[data-row="${r}"][data-col="${c}"]`).value = val;
             }
           });
+        }
+      });
+    }
+
+    if (data.extra) {
+      EXTRA_FIELDS.forEach((k) => {
+        const el = document.getElementById(`ext_${k}`);
+        if (el && data.extra[k] !== undefined) {
+          el.value = data.extra[k];
         }
       });
     }
@@ -1143,7 +1167,18 @@
     openModal("viewReportModal");
   }
 
-  // ---------- Excel Export (SheetJS) ----------
+  // ---------- Excel Export (SheetJS - Exact 55-Column Official Branch Format with Live Formulas) ----------
+  function colIdxToLetter(idx0) {
+    let n = idx0 + 1;
+    let s = "";
+    while (n > 0) {
+      const m = (n - 1) % 26;
+      s = String.fromCharCode(65 + m) + s;
+      n = Math.floor((n - m) / 26);
+    }
+    return s;
+  }
+
   function exportBranchExcel() {
     if (typeof XLSX === "undefined") {
       alert("Excel लाइब्रेरी लोड नहीं हुई है। कृपया इंटरनेट कनेक्शन जाँचें।");
@@ -1153,62 +1188,165 @@
     const branch = session.branch;
     const date = document.getElementById("dashboardDate").value || getTodayISO();
     const records = currentDashboardRecords;
+    const fCell = (formula) => ({ t: "n", f: formula });
 
-    const summaryRows = [
-      [PORTAL_CONFIG.bankTitle],
-      [`ब्रांच: ${branch.name} | अब तक धान खरीदी रिपोर्ट सारांश | दिनांक: ${formatDateDisplay(date)}`],
-      [],
-      [
-        "क्र.", "समिति का नाम", "स्थिति",
-        "खरीदी मोटा (क्वि.)", "खरीदी पतला (क्वि.)", "खरीदी सरना (क्वि.)", "कुल खरीदी (क्वि.)",
-        "मिल को जारी", "संग्रहण को जारी", "अन्य को जारी", "वर्तमान उपलब्ध स्टॉक",
-        "कुल खरीदी राशि", "सोसायटी ऋण वसूली (A)", "बैंक ऋण वसूली (B)", "कुल ऋण वसूली (A+B)",
-        "शुद्ध भुगतान", "शेष भुगतान योग्य", "लाभान्वित किसान", "सौंपित बारदाना",
-        "कुल प्राप्त बारदाना", "उपयोग बारदाना", "प्रेषित बारदाना", "उपलब्ध बारदाना",
-        "सुरक्षा व भंडारण व्यय (₹)", "प्रासंगिक व्यय (₹)"
-      ]
+    // Row 1 & 2: Titles
+    const row1 = ["जिला सहकारी केन्द्रीय बैंक मर्या. रायपुर — समर्थन मूल्य पर धान खरीदी वर्ष 2026-27 की जानकारी"];
+    const row2 = [`शाखा: ${branch.name}`, "", "", "", "", "", `दिनांक: ${formatDateDisplay(date)}`];
+
+    // Row 3: Group Headers (55 columns: indices 0..54)
+    const row3 = new Array(55).fill("");
+    row3[0] = "क्र.";
+    row3[1] = "धान खरीदी केन्द्र";
+    row3[2] = "धान खरीदी";
+    row3[8] = "लिंकिंग वसूली";
+    row3[9] = "परिवहन मिलर्स को";
+    row3[14] = "परिवहन विपणन संघ को";
+    row3[19] = "परिवहन शेष";
+    row3[25] = "बारदाना प्राप्त";
+    row3[32] = "बारदाना शेष";
+    row3[39] = "नया बारदाना वापसी";
+    row3[40] = "कुल लिंकिंग";
+    row3[44] = "राशि प्राप्त";
+    row3[47] = "रकबा समर्पण";
+    row3[49] = "कुल पंजीकृत";
+    row3[51] = "गतवर्ष कुल पंजीकृत";
+    row3[53] = "KCC ISS PORTAL ENTRY";
+
+    // Row 4: Sub-headers
+    const row4 = [
+      "क्र.", "धान खरीदी केन्द्र",
+      "सदस्य", "मोटा", "पतला", "सरना", "योग", "राशि",
+      "लिंकिंग वसूली",
+      "मोटा", "पतला", "सरना", "योग", "राशि",
+      "मोटा", "पतला", "सरना", "योग", "राशि",
+      "मोटा", "पतला", "सरना", "योग", "राशि", "SHORTAGE CAL.",
+      "नया", "मिलर", "प्लास्टीक", "किसान", "समिति पी.डी.एस", "संग्रहण पीडीएस", "योग",
+      "नया", "मिलर", "प्लास्टीक", "किसान", "पी.डी.एस", "संग्रहण पीडीएस", "योग",
+      "नया बारदाना वापसी",
+      "सदस्य", "आवास/म./दीर्घ/पूर्व", "विपणन राशि", "योग",
+      "प्रासंगिक व्यय", "प्रशासनिक (सुरक्षा व्यय)", "योग",
+      "संख्या", "रकबा",
+      "कृषक", "रकबा",
+      "कृषक", "रकबा",
+      "संख्या", "राशि"
     ];
 
+    // Row 5: Column numbers 1..55
+    const row5 = Array.from({ length: 55 }, (_, i) => i + 1);
+
+    const aoa = [row1, row2, row3, row4, row5];
+    const startDataRow = 6; // 1-based Excel row index
+
     branch.pacsList.forEach((p, idx) => {
+      const r = startDataRow + idx; // 1-based Excel row
       const rec = records[p.id];
       const pacsExp = currentBranchExpenses[p.id] || { security: [], contingent: [] };
       const secTotal = sumExpenses(pacsExp.security);
       const contTotal = sumExpenses(pacsExp.contingent);
 
-      if (!rec) {
-        summaryRows.push([idx + 1, p.name, "Pending", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, secTotal, contTotal]);
-        return;
-      }
-      const t1 = rec.table1 || [[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]];
-      const fin = rec.fin || {};
-      const t9 = rec.table9 || [[],[],[],[]];
+      const t1 = (rec && rec.table1) || [[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]];
+      const fin = (rec && rec.fin) || {};
+      const t9 = (rec && rec.table9) || [[],[],[],[]];
+      const ext = (rec && rec.extra) || {};
 
-      summaryRows.push([
+      const bPrapt = t9[0] || [];
+      const bPreshit = t9[2] || [];
+      const bShesh = t9[3] || [];
+
+      aoa.push([
         idx + 1,
         p.name,
-        "Uploaded",
-        numVal(t1[0][0]), numVal(t1[0][1]), numVal(t1[0][2]), numVal(t1[0][3]),
-        numVal(t1[1][3]), numVal(t1[2][3]), numVal(t1[3][3]), numVal(t1[4][3]),
-        numVal(fin.totalPurchaseAmount),
-        numVal(fin.societyLoanRecoveryA),
-        numVal(fin.bankLoanRecoveryB),
-        numVal(fin.totalLoanRecoveryAB),
-        numVal(fin.netPaymentDone),
-        numVal(fin.pendingPayment),
         numVal(fin.benefitedFarmers),
-        numVal(fin.totalSuppliedBardana),
-        numVal(t9[0]?.[11]),
-        numVal(t9[1]?.[11]),
-        numVal(t9[2]?.[11]),
-        numVal(t9[3]?.[11]),
-        secTotal,
-        contTotal
+        numVal(t1[0][0]),
+        numVal(t1[0][1]),
+        numVal(t1[0][2]),
+        fCell(`D${r}+E${r}+F${r}`),                       // 7: खरीदी योग
+        numVal(fin.totalPurchaseAmount),
+        numVal(fin.totalLoanRecoveryAB),
+        numVal(t1[1][0]),
+        numVal(t1[1][1]),
+        numVal(t1[1][2]),
+        fCell(`J${r}+K${r}+L${r}`),                       // 13: मिलर्स योग
+        numVal(ext.millerTransAmt),
+        numVal(t1[2][0]),
+        numVal(t1[2][1]),
+        numVal(t1[2][2]),
+        fCell(`O${r}+P${r}+Q${r}`),                       // 18: संघ योग
+        numVal(ext.sanghTransAmt),
+        fCell(`D${r}-J${r}-O${r}`),                       // 20: परिवहन शेष मोटा
+        fCell(`E${r}-K${r}-P${r}`),                       // 21: परिवहन शेष पतला
+        fCell(`F${r}-L${r}-Q${r}`),                       // 22: परिवहन शेष सरना
+        fCell(`G${r}-M${r}-R${r}`),                       // 23: परिवहन शेष योग = कुल खरीदी - कुल परिवहन
+        fCell(`H${r}-N${r}-S${r}`),                       // 24: परिवहन शेष राशि
+        numVal(ext.shortageCal),                          // 25: SHORTAGE CAL.
+        numVal(bPrapt[4]),                                // 26: बारदाना प्राप्त नया
+        numVal(bPrapt[5]) + numVal(bPrapt[6]),            // 27: मिलर
+        numVal(bPrapt[10]),                               // 28: प्लास्टीक
+        numVal(bPrapt[8]),                                // 29: किसान
+        numVal(bPrapt[7]) + numVal(bPrapt[9]),            // 30: समिति पी.डी.एस
+        0,                                                // 31: संग्रहण पीडीएस
+        fCell(`SUM(Z${r}:AE${r})`),                       // 32: बारदाना प्राप्त योग
+        numVal(bShesh[4]),                                // 33: बारदाना शेष नया
+        numVal(bShesh[5]) + numVal(bShesh[6]),            // 34: मिलर
+        numVal(bShesh[10]),                               // 35: प्लास्टीक
+        numVal(bShesh[8]),                                // 36: किसान
+        numVal(bShesh[7]) + numVal(bShesh[9]),            // 37: पी.डी.एस
+        0,                                                // 38: संग्रहण पीडीएस
+        fCell(`SUM(AG${r}:AL${r})`),                      // 39: बारदाना शेष योग
+        numVal(bPreshit[4]),                              // 40: नया बारदाना वापसी
+        numVal(fin.societyLoanRecoveryA),                 // 41: कुल लिंकिंग सदस्य
+        numVal(fin.bankLoanRecoveryB),                    // 42: आवास/म./दीर्घ
+        0,                                                // 43: विपणन राशि
+        fCell(`SUM(AO${r}:AQ${r})`),                      // 44: कुल लिंकिंग योग
+        contTotal,                                        // 45: प्रासंगिक व्यय
+        secTotal,                                         // 46: प्रशासनिक (सुरक्षा व्यय)
+        fCell(`AS${r}+AT${r}`),                           // 47: राशि प्राप्त योग
+        numVal(ext.rakbaSamarpanCount),                   // 48: रकबा समर्पण संख्या
+        numVal(ext.rakbaSamarpanArea),                    // 49: रकबा समर्पण रकबा
+        numVal(ext.totalRegFarmers),                      // 50: कुल पंजीकृत कृषक
+        numVal(ext.totalRegArea),                         // 51: कुल पंजीकृत रकबा
+        numVal(ext.lastYearRegFarmers),                   // 52: गतवर्ष कुल पंजीकृत कृषक
+        numVal(ext.lastYearRegArea),                      // 53: गतवर्ष कुल पंजीकृत रकबा
+        numVal(ext.kccIssCount),                          // 54: KCC ISS संख्या
+        numVal(ext.kccIssAmount)                          // 55: KCC ISS राशि
       ]);
     });
 
+    // Total Row ("योग :-") with live =SUM() formulas for columns 3..55
+    const endDataRow = startDataRow + branch.pacsList.length - 1;
+    const totalRow = ["", "योग :-"];
+    for (let c = 2; c < 55; c++) {
+      const colLet = colIdxToLetter(c);
+      totalRow.push(fCell(`SUM(${colLet}${startDataRow}:${colLet}${endDataRow})`));
+    }
+    aoa.push(totalRow);
+
     const wb = XLSX.utils.book_new();
-    const ws1 = XLSX.utils.aoa_to_sheet(summaryRows);
-    XLSX.utils.book_append_sheet(wb, ws1, "Branch_Summary");
+    const ws1 = XLSX.utils.aoa_to_sheet(aoa);
+
+    // Merged group headers
+    ws1["!merges"] = [
+      { s: { r: 0, c: 0 }, e: { r: 0, c: 24 } },
+      { s: { r: 2, c: 2 }, e: { r: 2, c: 7 } },   // धान खरीदी
+      { s: { r: 2, c: 9 }, e: { r: 2, c: 13 } },  // परिवहन मिलर्स को
+      { s: { r: 2, c: 14 }, e: { r: 2, c: 18 } }, // परिवहन विपणन संघ को
+      { s: { r: 2, c: 19 }, e: { r: 2, c: 24 } }, // परिवहन शेष
+      { s: { r: 2, c: 25 }, e: { r: 2, c: 31 } }, // बारदाना प्राप्त
+      { s: { r: 2, c: 32 }, e: { r: 2, c: 38 } }, // बारदाना शेष
+      { s: { r: 2, c: 40 }, e: { r: 2, c: 43 } }, // कुल लिंकिंग
+      { s: { r: 2, c: 44 }, e: { r: 2, c: 46 } }, // राशि प्राप्त
+      { s: { r: 2, c: 47 }, e: { r: 2, c: 48 } }, // रकबा समर्पण
+      { s: { r: 2, c: 49 }, e: { r: 2, c: 50 } }, // कुल पंजीकृत
+      { s: { r: 2, c: 51 }, e: { r: 2, c: 52 } }, // गतवर्ष कुल पंजीकृत
+      { s: { r: 2, c: 53 }, e: { r: 2, c: 54 } }  // KCC ISS
+    ];
+
+    ws1["!cols"] = Array.from({ length: 55 }, (_, i) => ({
+      wch: i === 0 ? 5 : i === 1 ? 18 : 13
+    }));
+
+    XLSX.utils.book_append_sheet(wb, ws1, "Branch_Master_Format");
 
     const bardanaRows = [
       ["समिति का नाम", "सेक्शन", "विवरण", "कॉलम1", "कॉलम2", "25-26", "26-27", "कुल बारदाने", "मिलर पुराना", "मिलर एक भर्ती", "सोसायटी", "किसान से", "PDS", "अन्य", "योग"]
@@ -1226,9 +1364,9 @@
     const ws2 = XLSX.utils.aoa_to_sheet(bardanaRows);
     XLSX.utils.book_append_sheet(wb, ws2, "Bardana_Details");
 
-    const fileName = `AbTak_Dhan_Kharidi_${branch.name}_${date}.xlsx`;
+    const fileName = `Dhan_Kharidi_${branch.name}_${date}.xlsx`;
     XLSX.writeFile(wb, fileName);
-    showToast(`Excel डाउनलोड हो गया: ${fileName}`);
+    showToast(`55-कॉलम Excel डाउनलोड हो गया: ${fileName}`);
   }
 
   function updateBranchManagerPill() {
