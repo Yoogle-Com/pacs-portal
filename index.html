@@ -1,662 +1,1379 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="hi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>अब तक धान खरीदी रिपोर्ट पोर्टल | Yoogle.com</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
-  <!-- PDF.js for 75% Zoom Ab Tak PDF Extraction -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-  <!-- SheetJS for Branch & HO Excel Export -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-  <!-- Chart.js for HO 360° Analytics -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PACS कर्मचारी विवरण एवं मॉनिटरिंग पोर्टल</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f1f5f9;--sf:#ffffff;--sf2:#f8fafc;--tx:#0f172a;--mu:#64748b;--bd:#e2e8f0;
+  --pr:#1e40af;--pr2:#4f46e5;--ok:#059669;--wa:#d97706;--er:#dc2626;
+  --hd1:#0f172a;--hd2:#1e3a8a;--hd3:#3730a3;--c1:#059669;--c2:#2563eb;--c3:#d97706;--c4:#0284c7;--c5:#dc2626;
+  --tint:rgba(37,99,235,.09);--sh:0 1px 2px rgba(15,23,42,.06),0 10px 28px -6px rgba(15,23,42,.08);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#090d16;--sf:#111827;--sf2:#1e293b;--tx:#f1f5f9;--mu:#94a3b8;--bd:#1f2937;
+    --pr:#60a5fa;--pr2:#818cf8;--c1:#34d399;--c2:#60a5fa;--c3:#fbbf24;--c4:#38bdf8;--c5:#f87171;
+    --ok:#34d399;--wa:#fbbf24;--er:#f87171;--tint:rgba(96,165,250,.15);
+    --sh:0 2px 6px rgba(0,0,0,.45);color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#090d16;--sf:#111827;--sf2:#1e293b;--tx:#f1f5f9;--mu:#94a3b8;--bd:#1f2937;
+  --pr:#60a5fa;--pr2:#818cf8;--c1:#34d399;--c2:#60a5fa;--c3:#fbbf24;--c4:#38bdf8;--c5:#f87171;
+  --ok:#34d399;--wa:#fbbf24;--er:#f87171;--tint:rgba(96,165,250,.15);
+  --sh:0 2px 6px rgba(0,0,0,.45);color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 Inter,"Noto Sans Devanagari",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+header{background:linear-gradient(125deg,var(--hd1) 0%,var(--hd2) 55%,var(--hd3) 100%);color:#fff;padding:16px 20px;box-shadow:0 4px 20px rgba(15,23,42,.18);position:sticky;top:0;z-index:30}
+.hd{max-width:1280px;margin:auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,rgba(255,255,255,.24),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.22);display:grid;place-items:center;font-weight:800;font-size:14px;letter-spacing:.5px;flex:none;backdrop-filter:blur(8px)}
+.hd h1{margin:0;font-size:18px;font-weight:700;line-height:1.3;letter-spacing:-.01em}.hd small{opacity:.85;display:block;font-size:12px}
+.hd>div:nth-child(2){min-width:0;flex:1 1 240px}
+nav{margin-left:auto;display:flex;gap:6px;align-items:center;background:rgba(255,255,255,.12);padding:4px;border-radius:12px;border:1px solid rgba(255,255,255,.15)}
+nav button{border:0;background:transparent;color:#fff;padding:8px 16px;border-radius:9px;font:600 14px inherit;cursor:pointer;transition:.18s}
+nav button:hover{background:rgba(255,255,255,.12)}
+nav button.on{background:#fff;color:#1e3a8a;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.thm-btn{padding:8px 10px!important;font-size:15px!important}
+main{max-width:1280px;margin:auto;padding:24px 16px 64px}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:16px;box-shadow:var(--sh);padding:22px;min-width:0}
+.steps{display:flex;gap:8px;margin-bottom:20px;overflow-x:auto;padding-bottom:4px}
+.st{flex:1;min-width:100px;font-size:12px;color:var(--mu);border-top:4px solid var(--bd);padding-top:8px;cursor:pointer;transition:.2s}
+.st.done{border-color:var(--ok);color:var(--tx);font-weight:500}.st.on{border-color:var(--pr);color:var(--pr);font-weight:700}
+.k{padding:16px 18px;border-radius:14px;background:var(--sf);border:1px solid var(--bd);border-left:4px solid var(--pr);box-shadow:var(--sh);min-width:0}
+.k:nth-child(2){border-left-color:var(--ok)}.k:nth-child(3){border-left-color:var(--c4)}.k:nth-child(4){border-left-color:var(--wa)}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-bottom:16px}
+.bcard{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;cursor:pointer;transition:.15s;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.bcard:hover{border-color:var(--pr);transform:translateY(-1px)}
+.bcard b{font-size:15px;display:block;margin-bottom:4px}.bcard .bmeta{display:flex;justify-content:space-between;font-size:12px;color:var(--mu);margin-bottom:6px}
+h2{margin:0 0 4px;font-size:20px}h3{margin:0 0 10px;font-size:15px}.sub{color:var(--mu);margin:0 0 18px;font-size:13px}
+.f{margin-bottom:18px;position:relative}.f>.lb,.f>label{display:block;font-weight:600;margin-bottom:6px}
+.lb i,label i{font-style:normal;color:var(--pr);margin-right:6px}.req{color:var(--er)}
+input[type=text],input[type=number],input[type=tel],input[type=date],input[type=password],select,textarea{
+  width:100%;padding:11px 13px;border:1.5px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit;min-width:0
+}
+input:focus,textarea:focus,select:focus{outline:0;border-color:var(--pr);box-shadow:0 0 0 3px var(--tint)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.op{display:flex;gap:9px;align-items:flex-start;padding:10px 12px;border:1.5px solid var(--bd);border-radius:10px;cursor:pointer;background:var(--bg)}
+.op:has(input:checked){border-color:var(--pr);background:var(--tint)}
+.err{border-color:var(--er)!important}.em{color:var(--er);font-size:12px;margin-top:4px}
+.bar{display:flex;justify-content:space-between;margin-top:16px;gap:10px}
+.btn{border:0;border-radius:10px;padding:11px 20px;font:600 14px inherit;cursor:pointer;background:linear-gradient(120deg,var(--pr),var(--pr2));color:#fff}
+.btn.g{background:var(--bg);color:var(--tx);border:1.5px solid var(--bd)}.btn.sm{padding:7px 12px;font-size:13px}.btn.danger{background:var(--er)}.btn[disabled]{opacity:.5;cursor:default}
+.warn{border:1.5px solid var(--wa);background:rgba(217,119,6,.1);border-radius:12px;padding:12px 14px;margin-bottom:16px;font-size:13px}
+.warn.bad{border-color:var(--er);background:rgba(220,38,38,.08)}
+.warn.info{border-color:var(--pr);background:var(--tint)}
+.ok{text-align:center;padding:30px 10px}.ok .ck{width:68px;height:68px;border-radius:50%;background:var(--ok);color:#fff;font-size:34px;display:grid;place-items:center;margin:0 auto 14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row.sp{justify-content:space-between}
+.ph{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}.ph .th{position:relative;width:96px;height:96px;border-radius:10px;overflow:hidden;border:1.5px solid var(--bd)}
+.ph .th img{width:100%;height:100%;object-fit:cover;display:block}.ph .th button{position:absolute;top:3px;right:3px;border:0;border-radius:50%;width:24px;height:24px;background:rgba(15,23,42,.75);color:#fff;cursor:pointer}
+/* Searchable PACS dropdown */
+.combo-wrap{position:relative}
+.combo-list{
+  position:absolute;left:0;right:0;top:100%;margin-top:4px;max-height:260px;overflow-y:auto;
+  background:var(--sf);border:1.5px solid var(--pr);border-radius:10px;box-shadow:var(--sh);z-index:40
+}
+.combo-item{padding:9px 12px;cursor:pointer;border-bottom:1px solid var(--bd);font-size:13px}
+.combo-item:last-child{border-bottom:0}
+.combo-item:hover,.combo-item.act{background:var(--tint);color:var(--pr);font-weight:600}
+/* Dashboard */
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:14px}
+.k{padding:14px 16px;border-radius:14px;background:var(--sf);border:1px solid var(--bd);box-shadow:var(--sh);min-width:0}
+.k b{display:block;font-size:26px;line-height:1.15;font-variant-numeric:tabular-nums}.k span{color:var(--mu);font-size:13px;display:block}.k em{font-style:normal;color:var(--mu);font-size:11px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin-bottom:14px}
+.br{display:grid;grid-template-columns:minmax(110px,170px) 1fr 44px;gap:8px;align-items:center;margin:8px 0;font-size:13px;cursor:pointer;border-radius:8px;padding:3px 4px}
+.br:hover,.br.on{background:var(--tint)}.br>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.br b{text-align:right;font-variant-numeric:tabular-nums}
+.tr{height:12px;background:var(--bg);border-radius:8px;overflow:hidden;display:flex}.tr div{height:100%;transition:width .35s}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--bd);white-space:nowrap}th{color:var(--mu);font-weight:600;cursor:pointer;user-select:none}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--tint)}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;color:#fff;white-space:nowrap}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:12px}.fg label{font-size:12px;color:var(--mu);display:block;margin-bottom:3px}
+.fg select,.fg input{padding:8px 10px;font-size:13px}
+.mu{color:var(--mu)}.live{display:inline-block;width:8px;height:8px;border-radius:50%;background:#34d399;margin-right:6px;animation:p 1.6s infinite}
+@keyframes p{50%{opacity:.3}}
+.sub-tabs{display:flex;gap:4px;border-bottom:1.5px solid var(--bd);margin-bottom:14px;overflow-x:auto}
+.sub-tabs button{border:0;background:transparent;color:var(--mu);padding:9px 14px;font:600 14px inherit;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1.5px;white-space:nowrap}
+.sub-tabs button.on{color:var(--pr);border-color:var(--pr)}
+.dr-bg{position:fixed;inset:0;background:rgba(2,6,23,.55);z-index:50;display:flex;justify-content:flex-end}
+.dr{width:min(560px,100%);height:100%;overflow-y:auto;background:var(--sf);padding:18px;border-left:1px solid var(--bd)}
+.qa{padding:8px 0;border-bottom:1px solid var(--bd)}.qa small{display:block;color:var(--mu)}.qa div{font-weight:500;overflow-wrap:anywhere}
+#tt{position:fixed;left:50%;transform:translateX(-50%);bottom:20px;background:#0f172a;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:80;max-width:min(92vw,520px);box-shadow:var(--sh)}
+@media (max-width:560px){nav{width:100%}nav button{flex:1}.card{padding:16px}.k b{font-size:22px}}
+[hidden]{display:none!important}
+</style>
 </head>
 <body>
-
-  <!-- Top Header with Brand Name & Logo -->
-  <header class="app-header">
-    <div class="header-inner">
-      <div class="brand-box">
-        <div class="brand-logo-wrap" title="Yoogle.com">
-          <img src="assets/yoogle-logo.png" alt="Yoogle.com Logo" class="brand-logo-img" />
-        </div>
-        <div class="brand-text">
-          <div class="brand-name" id="headerBrandName">YOOGLE.COM <span class="brand-sub">• Yugal Verma | Mob: 6263777500</span></div>
-          <div class="bank-name" id="headerBankTitle">जिला सहकारी केंद्रीय बैंक मर्यादित रायपुर छ.ग.</div>
-        </div>
-      </div>
-
-      <div class="header-user hidden" id="headerUserBar">
-        <span class="user-pill" id="activeUserPill">समिति: -</span>
-        <button type="button" class="btn btn-light btn-sm" id="logoutBtn">लॉगआउट</button>
-      </div>
+<header>
+  <div class="hd">
+    <div class="logo">PACS</div>
+    <div>
+      <h1>PACS कर्मचारी विवरण एवं लाइव मॉनिटरिंग पोर्टल</h1>
+      <small>सहायक पंजीयक कार्यालय · सहकारी संस्थाएँ · छत्तीसगढ़ शासन</small>
     </div>
-  </header>
+    <nav>
+      <button id="t-form" class="on">प्रपत्र</button>
+      <button id="t-dash">डैशबोर्ड 🔒</button>
+      <button id="t-thm" class="thm-btn" title="थीम बदलें">🌓</button>
+    </nav>
+  </div>
+</header>
 
-  <main class="main-container">
+<main id="app"></main>
 
-    <!-- ==================== 1. LOGIN SCREEN ==================== -->
-    <section id="loginView" class="login-wrapper">
-      <div class="login-card">
-        <div class="login-hero">
-          <h1>जिला सहकारी केंद्रीय बैंक मर्यादित रायपुर छ.ग.</h1>
-          <p>अब तक धान खरीदी रिपोर्ट पोर्टल समिति वार (2026-27)</p>
-        </div>
+<footer style="text-align:center;padding:24px 16px 36px;color:var(--mu);font-size:13px;border-top:1px solid var(--bd);margin-top:40px">
+  <div style="font-weight:600;color:var(--tx)">PACS कर्मचारी डेटाबेस एवं मॉनिटरिंग प्रणाली</div>
+  <div style="margin-top:4px">सहायक पंजीयक (AR) कार्यालय · लाइव Google Sheet एकीकरण</div>
+</footer>
 
-        <div class="login-body">
-          <div class="tabs">
-            <button type="button" class="tab-btn active" data-tab="pacsLoginTab">समिति (PACS)</button>
-            <button type="button" class="tab-btn" data-tab="branchLoginTab">ब्रांच डैशबोर्ड</button>
-            <button type="button" class="tab-btn" data-tab="hoLoginTab">HO रायपुर</button>
-          </div>
+<div id="dr-host"></div>
+<div id="tt" hidden></div>
 
-          <div id="loginError" class="alert alert-danger hidden"></div>
+<script>
+"use strict";
+/* ============ 1. सर्वर सेटिंग ============ */
+/* >>> यहाँ अपना नया Apps Script Web App URL चिपकाएँ (https://script.google.com/macros/s/.../exec) <<< */
+const API_URL = "https://script.google.com/macros/s/AKfycbypZHfub6yua1ZM7_Z1RK37pwH_TBrs2v-0PdYTT93NDY9QQl50qctjgr7hIs1vGok/exec";
+const API_OK = /^https:\/\/script\.google(usercontent)?\.com\//.test(API_URL);
 
-          <!-- PACS Login Form -->
-          <form id="pacsLoginForm">
-            <div class="form-group">
-              <label for="pacsBranchSelect">ब्रांच (शाखा) चुनें</label>
-              <select id="pacsBranchSelect" class="form-control" required></select>
-            </div>
-            <div class="form-group">
-              <label for="pacsSelect">समिति (PACS) का नाम चुनें</label>
-              <select id="pacsSelect" class="form-control" required>
-                <option value="">-- समिति चुनें --</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="pacsPassword">समिति का यूनिक पासवर्ड (या मास्टर पिन)</label>
-              <input type="password" id="pacsPassword" class="form-control" placeholder="पासवर्ड दर्ज करें" required />
-            </div>
-            <button type="submit" class="btn btn-primary" style="width:100%; padding:12px; font-size:15.5px;">समिति पोर्टल खोलें</button>
-          </form>
+/* ============ 2. बैंक शाखा एवं शाखा-वार 149 PACS की मास्टर सूची ============ */
+const BRANCH_PACS = {
+  "धरसींवा": ["सोण्ड्रा", "गिरौद", "देवरी", "पंडरभट्ठा", "कुम्हारी", "धरसींवा", "परसतराई", "कुंरा", "मोहदी"],
+  "गंजरायपुर": ["धरमपुरा", "टेकारी", "तुलसी", "दोदेकला", "कचना", "गुमा", "उरला"],
+  "भाठागांव": ["भाठागांव", "माना", "टाटीबंध", "दतरेगा", "सेजबहार"],
+  "सिलयारी": ["मलौद", "कुकेरा", "सिलयारी", "पथरी", "नगरगांव", "माढर", "सारागांव", "पवनी", "मढ़ी", "बरतोरी", "खौना", "रायखेडा", "किरना"],
+  "आरंग": ["भानसोज", "मालीडीह", "फरफौद", "बोहारडीह", "मोखला", "चरौदा", "लखौली", "गौरभाठ", "भलेरा", "भिलाई", "गोईदा", "देवरी", "अकोलीकला", "बाना", "बनरसी", "गूल्लू", "चपरीद", "समोदा", "रींवा", "जरौद", "खमतराई", "आरंग", "अमेठी", "पंधी"],
+  "मंदिरहसौद": ["गोढी", "तोडगांव", "टेकारी", "खुटेरी", "मंदिरहसौद", "बरौदा", "पलौद", "गनौद"],
+  "चंदखुरी": ["पचेडा", "नरदहा", "नारा", "खौली", "नगपुरा", "मुनगी", "मुनरेठी"],
+  "भैंसा": ["भैंसा", "खोरसी", "कोसरंगी", "देवरतिल्दा", "संकरी", "कोरासी", "अमसेना", "अमोदी", "सेमरिया", "चिखली", "भंडार", "सेजा"],
+  "अभनपुर": ["सिवनी", "पचेडा", "केन्द्री", "बकतरा", "बेन्द्री", "अभनपुर", "नाहनाचण्डी", "सकरी"],
+  "खोरपा": ["खिलौरा", "रवेली", "परसदा", "टिकारी", "खोरपा", "भरेगा", "सारखी", "ढोन्डरा"],
+  "नवापारा": ["पोड़", "सुन्दरकेरा", "कठिया", "बंजारी", "तामासिवनी", "तोरला", "चापाझर", "टीला", "नवापारा", "पटेवा", "मानिकचौरी", "हसदा", "जामगांव", "उमरपोटी", "पिपरौद"],
+  "तिल्दा": ["तिल्दा", "तुलसी", "कठिया", "टण्डवा", "छतौद", "तोहड़ा", "सरफोगा", "मोहरेगा", "चांपा", "देवरी", "भिभौरी", "बिलाडी", "मोहगांव"],
+  "तरपोंगी": ["मोहदा", "खैरखुट", "सरोरा", "भुरसुदा", "सांकरा", "भूमिया"],
+  "खरोरा": ["बेलदारसिवनी", "बुडेरा", "कुम्हारी", "बंगोली", "पंचरी", "छडिया", "बुड़ेनी", "कनकी", "फरहदा", "खरोरा", "मांठ", "अडसेना", "गनियारी", "असौदा"]
+};
+const BRANCHES = Object.keys(BRANCH_PACS);
+const BANK_BRANCHES = [...BRANCHES.map(b => "JSKB Raipur " + b), "अन्य बैंक"];
+const ALL_BRANCH_PACS = BRANCHES.flatMap(b => BRANCH_PACS[b].map(p => ({branch: b, pacs: p})));
+const PACS_LIST = ALL_BRANCH_PACS.map(x => `${x.branch} → ${x.pacs}`);
+function pacsPass(branch, pacs){
+  const h = hkey(branch + "|" + pacs);
+  let n = 0;
+  for(let i=0;i<h.length;i++) n = (n * 31 + h.charCodeAt(i)) % 90000;
+  return "PACS@" + String(10000 + n);
+}
+const POSTS = [
+  "समिति प्रबंधक (बैंक संवर्ग / Cadre)",
+  "प्रभारी समिति प्रबंधक",
+  "सहायक समिति प्रबंधक",
+  "कंप्यूटर ऑपरेटर (Computer Operator)",
+  "लिपिक सह कंप्यूटर ऑपरेटर (Lipik sah Computer Operator)",
+  "विक्रेता / सेल्समेन (Salesman)",
+  "लिपिक (Clerk)",
+  "लेखापाल (Accountant)",
+  "भृत्य (Peon)",
+  "चौकीदार (Watchman)"
+];
+const EMP_TYPES = ["नियमित (Regular)", "संविदा (Contractual)", "दैनिक वेतनभोगी (Daily Wage)", "आउटसोर्स (Outsourced)", "अंशकालिक (Part-time)"];
+const STATUSES = ["सक्रिय / कार्यरत", "निलंबित", "दीर्घ अवकाश पर", "सेवानिवृत्त / कार्यमुक्त"];
+const GENDERS = ["पुरुष", "महिला", "अन्य"];
+const CASTES = ["सामान्य (General)", "अन्य पिछड़ा वर्ग (OBC)", "अनुसूचित जाति (SC)", "अनुसूचित जनजाति (ST)"];
+const EDUS = [
+  "5वीं / 8वीं",
+  "10वीं (High School)",
+  "12वीं (Higher Secondary)",
+  "ITI (आई.टी.आई.)",
+  "पॉलिटेक्निक / डिप्लोमा",
+  "स्नातक — B.A.",
+  "स्नातक — B.Com.",
+  "स्नातक — B.Sc.",
+  "स्नातक — B.Sc. (Agri / कृषि)",
+  "स्नातक — B.B.A. / B.C.A.",
+  "स्नातक — B.Tech. / B.E.",
+  "स्नातक — B.Ed. / LL.B.",
+  "स्नातक — अन्य",
+  "स्नातकोत्तर — M.A.",
+  "स्नातकोत्तर — M.Com.",
+  "स्नातकोत्तर — M.Sc.",
+  "स्नातकोत्तर — M.Sc. (Agri / कृषि)",
+  "स्नातकोत्तर — M.B.A. / M.C.A.",
+  "स्नातकोत्तर — अन्य",
+  "Ph.D. / डॉक्टरेट",
+  "अन्य"
+];
+const COMP_EDUS = [
+  "नहीं (कोई कंप्यूटर योग्यता नहीं)",
+  "केवल बेसिक कंप्यूटर ज्ञान (MS Office / Internet)",
+  "CCC (NIELIT / DOEACC)",
+  "Tally / GST अकाउंटिंग",
+  "COPA (ITI Computer)",
+  "DCA (Diploma in Computer Applications)",
+  "PGDCA (Post Graduate Diploma in Computer Applications)",
+  "ADCA (Advanced Diploma in Computer Applications)",
+  "B.C.A. (Bachelor of Computer Applications)",
+  "B.Sc. (CS / IT)",
+  "B.E. / B.Tech. (CS / IT)",
+  "M.C.A. (Master of Computer Applications)",
+  "M.Sc. (CS / IT)",
+  "अन्य कंप्यूटर डिप्लोमा / डिग्री"
+];
+const APPROVERS = ["समिति संचालक मंडल", "जिला सहकारी केंद्रीय बैंक", "उप / सहायक पंजीयक (AR/DR)", "प्रशासक द्वारा", "अन्य"];
+const SAL_STATUS = ["नियमित प्राप्त हो रहा है", "लंबित (Pending) है"];
+const YN = ["हाँ", "नहीं"];
 
-          <!-- Branch Dashboard Login Form -->
-          <form id="branchLoginForm" class="hidden">
-            <div class="form-group">
-              <label for="branchLoginSelect">ब्रांच (शाखा) चुनें</label>
-              <select id="branchLoginSelect" class="form-control" required></select>
-            </div>
-            <div class="form-group">
-              <label for="branchPassword">ब्रांच ऑपरेटर यूनिक पासवर्ड (या मास्टर पिन)</label>
-              <input type="password" id="branchPassword" class="form-control" placeholder="ब्रांच पासवर्ड दर्ज करें" required />
-            </div>
-            <button type="submit" class="btn btn-primary" style="width:100%; padding:12px; font-size:15.5px;">ब्रांच डैशबोर्ड खोलें</button>
-          </form>
+const PARTS = [
+  "समिति व पद",
+  "व्यक्तिगत विवरण",
+  "सेवा विवरण",
+  "शैक्षणिक योग्यता",
+  "वेतन व बैंक",
+  "फोटो व जमा"
+];
 
-          <!-- HO Raipur Dashboard Login Form -->
-          <form id="hoLoginForm" class="hidden">
-            <div class="form-group">
-              <label for="hoPassword">HO रायपुर अधिकारी पासवर्ड (या मास्टर पिन)</label>
-              <input type="password" id="hoPassword" class="form-control" placeholder="HO पासवर्ड दर्ज करें" required />
-            </div>
-            <button type="submit" class="btn btn-success" style="width:100%; padding:12px; font-size:15.5px;">🏛️ HO 360° डैशबोर्ड खोलें</button>
-          </form>
-        </div>
-      </div>
-    </section>
+/* प्रश्न परिभाषा */
+const Q = [
+  // भाग 0: समिति व पद
+  {p:0, id:"branch", l:"जिला सहकारी केंद्रीय बैंक मर्या. रायपुर शाखा चुनें", t:"sel", o:BRANCHES, req:1},
+  {p:0, id:"pacs", l:"PACS / समिति का नाम चुनें", t:"pacs_sel", req:1},
+  {p:0, id:"samiti_pds_count", l:"समिति द्वारा संचालित कुल PDS दुकानों की संख्या", t:"num", ph:"उदा. 0, 1, 2, 3...", req:1},
+  {p:0, id:"samiti_pds_shops", l:"समिति द्वारा संचालित PDS दुकानों का विवरण (दुकान का नाम, ID व विक्रेता का नाम)", t:"pds_shops", show:a=>Number(a.samiti_pds_count)>0, req:1},
+  {p:0, id:"post", l:"वर्तमान पदनाम", t:"sel", o:POSTS, req:1},
+  {p:0, id:"vikreta_shop", l:"विक्रेता के PDS दुकान का चयन करें (ऊपर दर्ज दुकानों में से)", t:"vikreta_shop", show:a=>(a.post||"").includes("विक्रेता"), req:1},
+  {p:0, id:"emp_type", l:"नियुक्ति का प्रकार", t:"rad", o:EMP_TYPES, req:1},
+  {p:0, id:"status", l:"वर्तमान कार्यरत स्थिति", t:"rad", o:STATUSES, req:1},
 
-    <!-- ==================== 2. PACS DATA ENTRY VIEW ==================== -->
-    <section id="pacsView" class="hidden">
-      <!-- Top Bar with PACS Name + Date Picker + Saved PDF View -->
-      <div class="top-toolbar">
-        <div class="pacs-banner">
-          <span class="pacs-badge" id="pacsHeaderName">समिति: -</span>
-          <span id="pacsSyncBadge" class="badge badge-success hidden">डेटा सेव है</span>
-          <button type="button" class="btn btn-warning btn-sm hidden" id="pacsViewPdfBtn">📄 सेव PDF देखें / प्रिंट करें</button>
-        </div>
+  // भाग 1: व्यक्तिगत विवरण
+  {p:1, id:"emp_name", l:"कर्मचारी का पूरा नाम", t:"txt", ph:"उदा. रमेश कुमार साहू", req:1},
+  {p:1, id:"father_name", l:"पिता / पति का नाम", t:"txt", ph:"उदा. श्री मोहन लाल साहू", req:1},
+  {p:1, id:"dob", l:"जन्म तिथि", t:"date", req:1},
+  {p:1, id:"gender", l:"लिंग", t:"rad", o:GENDERS, req:1},
+  {p:1, id:"caste", l:"वर्ग / श्रेणी", t:"rad", o:CASTES, req:1},
+  {p:1, id:"mobile", l:"मोबाइल नंबर (10 अंक)", t:"tel", ph:"10 अंकों का मोबाइल नंबर", req:1, pat:"^[6-9]\\d{9}$"},
+  {p:1, id:"alt_mobile", l:"वैकल्पिक / WhatsApp नंबर (यदि हो)", t:"tel", ph:"वैकल्पिक मोबाइल नंबर"},
+  {p:1, id:"aadhaar", l:"आधार नंबर (12 अंक)", t:"tel", ph:"12 अंकों का आधार नंबर", pat:"^\\d{12}$"},
+  {p:1, id:"pan", l:"पैन नंबर (PAN)", t:"txt", ph:"उदा. ABCDE1234F"},
+  {p:1, id:"address", l:"वर्तमान व स्थायी निवास पता", t:"ta", ph:"ग्राम, पोस्ट, तहसील, जिला व पिनकोड", req:1},
 
-        <div class="date-picker-box">
-          <label for="entryDate" style="font-weight:700; font-size:14px;">रिपोर्ट दिनांक चुनें:</label>
-          <input type="date" id="entryDate" required />
-          <button type="button" class="btn btn-outline btn-sm" id="loadBackDateBtn">पुरानी तारीख देखें</button>
-        </div>
-      </div>
+  // भाग 2: सेवा विवरण
+  {p:2, id:"doj", l:"प्रथम नियुक्ति तिथि", t:"date", req:1},
+  {p:2, id:"extra_charge", l:"क्या अन्य किसी PACS का अतिरिक्त प्रभार है?", t:"rad", o:YN, req:1},
+  {p:2, id:"extra_pacs", l:"अतिरिक्त प्रभार वाली समिति का नाम लिखें", t:"txt", ph:"समिति का नाम", show:a=>a.extra_charge==="हाँ", req:1},
+  {p:2, id:"prev_pacs_yn", l:"क्या पूर्व में किसी अन्य PACS में कार्य किया है?", t:"rad", o:YN, req:1},
+  {p:2, id:"prev_pacs_name", l:"पूर्व में कार्यरत PACS का नाम चुनें", t:"sel", o:PACS_LIST, show:a=>a.prev_pacs_yn==="हाँ", req:1},
+  {p:2, id:"inquiry", l:"क्या कोई विभागीय जाँच / निलंबन लंबित है?", t:"rad", o:YN, req:1},
+  {p:2, id:"inquiry_det", l:"विभागीय जाँच / निलंबन का संक्षिप्त विवरण", t:"ta", show:a=>a.inquiry==="हाँ"},
 
-      <!-- TWO NEW EXPENSE RECEIPT MODULES (Security/Storage & Contingent) -->
-      <div class="expense-grid">
-        <!-- 1. सुरक्षा व भंडारण व्यय राशि प्राप्त -->
-        <div class="expense-card">
-          <div class="expense-card-head">
-            <h3>🛡️ सुरक्षा व भंडारण व्यय राशि प्राप्त</h3>
-            <span class="expense-total-pill" id="secExpTotalBadge">कुल: ₹ 0.00</span>
-          </div>
-          <div class="expense-card-body">
-            <div class="expense-input-row">
-              <input type="number" step="0.01" id="secExpAmount" class="form-control" placeholder="राशि (₹)" />
-              <input type="date" id="secExpDate" class="form-control" />
-              <button type="button" class="btn btn-primary btn-sm" id="addSecExpBtn">➕ जोड़ें (Add)</button>
-            </div>
-            <div class="expense-list" id="secExpList">
-              <div style="padding:10px; text-align:center; font-size:12.5px; color:var(--text-muted);">अभी कोई प्रविष्टि नहीं</div>
-            </div>
-          </div>
-        </div>
+  // भाग 3: शैक्षणिक योग्यता
+  {p:3, id:"edu", l:"उच्चतम शैक्षणिक योग्यता", t:"sel", o:EDUS, req:1},
+  {p:3, id:"comp_edu", l:"कंप्यूटर योग्यता", t:"sel", o:COMP_EDUS, req:1},
+  {p:3, id:"coop_train", l:"क्या सहकारी प्रशिक्षण (HDC/ICM/विभागीय) प्राप्त है?", t:"rad", o:YN, req:1},
+  {p:3, id:"coop_docs", l:"सहकारी प्रशिक्षण प्रमाण पत्र अपलोड करें (PDF या Image)", t:"coop_doc", show:a=>a.coop_train==="हाँ"},
 
-        <!-- 2. प्रासंगिक व्यय राशि प्राप्त -->
-        <div class="expense-card">
-          <div class="expense-card-head">
-            <h3>💼 प्रासंगिक व्यय राशि प्राप्त</h3>
-            <span class="expense-total-pill" id="contExpTotalBadge">कुल: ₹ 0.00</span>
-          </div>
-          <div class="expense-card-body">
-            <div class="expense-input-row">
-              <input type="number" step="0.01" id="contExpAmount" class="form-control" placeholder="राशि (₹)" />
-              <input type="date" id="contExpDate" class="form-control" />
-              <button type="button" class="btn btn-primary btn-sm" id="addContExpBtn">➕ जोड़ें (Add)</button>
-            </div>
-            <div class="expense-list" id="contExpList">
-              <div style="padding:10px; text-align:center; font-size:12.5px; color:var(--text-muted);">अभी कोई प्रविष्टि नहीं</div>
-            </div>
-          </div>
-        </div>
-      </div>
+  // भाग 4: वेतन व बैंक विवरण
+  {p:4, id:"salary", l:"वर्तमान मासिक वेतन / मानदेय कितना है? (₹ में)", t:"num", ph:"उदा. 15000", req:1},
+  {p:4, id:"docs", l:"पे स्लिप (Pay Slip) या बैंक पासबुक अपलोड करें (PDF या Image)", t:"doc"},
+  {p:4, id:"sal_status", l:"वेतन भुगतान की स्थिति", t:"rad", o:SAL_STATUS, req:1},
+  {p:4, id:"sal_pending_m", l:"कितने माह से वेतन लंबित है?", t:"num", ph:"माह की संख्या", show:a=>a.sal_status==="लंबित (Pending) है", req:1},
+  {p:4, id:"last_sal_date", l:"अंतिम वेतन भुगतान माह / दिनांक", t:"txt", ph:"उदा. अगस्त 2026 या 05/09/2026", show:a=>a.sal_status==="लंबित (Pending) है", req:1},
+  {p:4, id:"bank_name", l:"बैंक का नाम व शाखा", t:"sel", o:BANK_BRANCHES, req:1},
+  {p:4, id:"acc_no", l:"बैंक खाता क्रमांक", t:"txt", ph:"खाता नंबर", req:1},
+  {p:4, id:"ifsc", l:"IFSC कोड", t:"txt", ph:"उदा. SBIN0001234", req:1},
+  {p:4, id:"epf", l:"क्या EPF / PF कटौती होती है?", t:"rad", o:YN, req:1},
+  {p:4, id:"uan", l:"UAN / PF खाता नंबर", t:"txt", ph:"12 अंकों का UAN नंबर", show:a=>a.epf==="हाँ"},
+  {p:4, id:"esic", l:"क्या ESIC / स्वास्थ्य बीमा लागू है?", t:"rad", o:YN, req:1},
 
-      <!-- Two Fast Auto-Fill Import Methods -->
-      <div class="import-grid">
-        <div class="import-card">
-          <h3>📋 तरीका 1: Ctrl+A &amp; Ctrl+C → Ctrl+V ऑटो-फिल</h3>
-          <p>धान खरीदी सॉफ्टवेयर में "अब तक धान खरीदी रिपोर्ट" खोलें, <strong>Ctrl+A</strong> और <strong>Ctrl+C</strong> दबाएँ, फिर नीचे बटन दबाकर पेस्ट करें।</p>
-          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:auto;">
-            <button type="button" class="btn btn-primary" id="clipboardPasteBtn">Ctrl+V पेस्ट करें (ऑटो-फिल)</button>
-            <button type="button" class="btn btn-outline btn-sm" id="openPasteModalBtn">मैनुअल पेस्ट बॉक्स खोलें</button>
-          </div>
-        </div>
+  // भाग 5: फोटो व सत्यापन
+  {p:5, id:"photos", l:"कर्मचारी का पासपोर्ट साइज फोटो (वैकल्पिक, अधिकतम 2)", t:"photo"},
+  {p:5, id:"filled_by", l:"जानकारी भरने वाले अधिकारी / ऑपरेटर का नाम व पदनाम", t:"txt", ph:"उदा. श्री वी. के. शर्मा (सहायक निरीक्षक)", req:1},
+  {p:5, id:"remarks", l:"विशेष टिप्पणी (यदि कोई हो)", t:"ta", ph:"अन्य आवश्यक जानकारी..."}
+];
 
-        <div class="import-card">
-          <h3>📄 तरीका 2: 75% Zoom PDF फाइल अपलोड (Drive में भी सेव होगी)</h3>
-          <p>सॉफ्टवेयर से <strong>75% Zoom</strong> पर सेव की गई अब तक रिपोर्ट PDF अपलोड करें — डेटा भरने के साथ PDF फाइल भी सेव हो जाएगी।</p>
-          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:auto;">
-            <input type="file" id="pdfUploadInput" accept="application/pdf,.pdf" class="form-control" style="max-width:280px; padding:6px;" />
-            <span id="pdfStatusText" style="font-size:12.5px; font-weight:600; color:var(--primary);"></span>
-          </div>
-        </div>
-      </div>
+/* ============ 3. सहायक फ़ंक्शन ============ */
+const $ = s => document.querySelector(s);
+const app = $("#app");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ls = {
+  get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},
+  del(k){try{localStorage.removeItem(k)}catch(e){}}
+};
+const ss = {
+  get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},
+  set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}},
+  del(k){try{sessionStorage.removeItem(k)}catch(e){}}
+};
+function hkey(s){
+  s = String(s||"").toLowerCase().replace(/[\s.,\-_/()]+/g,"");
+  let h1=0x811c9dc5, h2=5381;
+  for(let i=0;i<s.length;i++){h1^=s.charCodeAt(i);h1=Math.imul(h1,0x01000193);h2=((h2<<5)+h2)^s.charCodeAt(i);}
+  return (h1>>>0).toString(36)+(h2>>>0).toString(36);
+}
+const empKey = (pacs, name, dob) => hkey(pacs + "|" + name + "|" + dob);
+const fmtN = n => (+n||0).toLocaleString("en-IN");
+const fmtT = ts => ts ? new Date(ts).toLocaleString("hi-IN",{dateStyle:"medium",timeStyle:"short"}) : "-";
+function calcService(doj){
+  if(!doj) return "";
+  const d = new Date(doj), n = new Date();
+  if(isNaN(d) || d > n) return "";
+  let y = n.getFullYear() - d.getFullYear(), m = n.getMonth() - d.getMonth();
+  if(n.getDate() < d.getDate()) m--;
+  if(m < 0){ y--; m += 12; }
+  return y > 0 ? `${y} वर्ष${m>0?` ${m} माह`:""}` : `${m} माह`;
+}
+let tmr;
+function toast(m, ms=3500){
+  const t=$("#tt"); t.textContent=m; t.hidden=false;
+  clearTimeout(tmr); tmr=setTimeout(()=>t.hidden=true, ms);
+}
 
-      <div id="pacsFormAlert" class="alert hidden"></div>
+/* ============ 4. एप्लिकेशन स्टेट ============ */
+let view = location.hash === "#dashboard" ? "dash" : "form";
+let pacsAuth = (() => { try{ return JSON.parse(sessionStorage.getItem("pacs_auth")); }catch(e){ return null; } })();
+let pacsMode = "form", pacsRows = [], pacsLoading = false;
+let step = 0, ans = {status:"सक्रिय / कार्यरत"}, errs = {}, dupWarn = null, busy = false, doneRef = null;
+let unlocked = ss.get("pacs_unl") === "1", pw = ss.get("pacs_pw") || "", demo = false;
+let rows = [], loaded = false, pollT = null, dashTab = "sum", lastSync = null;
+const F = {branch:"", pacs:"", post:"", emp_type:"", status:"", sal_status:"", edu:"", q:"", page:0, sk:"ts", sd:-1};
 
-      <form id="pacsReportForm">
-        <!-- Basic Metadata -->
-        <div class="card">
-          <div class="section-title">
-            <span>अब तक की धान खरीदी का विवरण (2026-27)</span>
-            <span style="font-size:13px; color:var(--text-muted);">कृपया डेटा सेव करने से पहले एक बार जाँच लें</span>
-          </div>
-          <div class="fin-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
-            <div class="form-group" style="margin:0;">
-              <label for="metaDistrict">जिला</label>
-              <input type="text" id="metaDistrict" class="form-control" value="रायपुर" />
-            </div>
-            <div class="form-group" style="margin:0;">
-              <label for="metaSamiti">समिति का नाम</label>
-              <input type="text" id="metaSamiti" class="form-control" readonly />
-            </div>
-            <div class="form-group" style="margin:0;">
-              <label for="metaCenter">उपार्जन केंद्र का नाम</label>
-              <input type="text" id="metaCenter" class="form-control" />
-            </div>
-          </div>
-        </div>
+const DK = "pacs_emp_draft_v2";
+const QK = "pacs_emp_queue_v2";
+const getQ = () => ls.get(QK) || [];
+const setQ = q => ls.set(QK, q);
 
-        <!-- Table 1: Paddy Procurement & Stock -->
-        <div class="card">
-          <div class="section-title">
-            <span>1. धान खरीदी एवं स्टॉक विवरण (मात्रा क्विंटल में)</span>
-            <button type="button" class="btn btn-outline btn-sm" id="autoCalcTable1Btn">योग ऑटो-कैलकुलेट करें</button>
-          </div>
-          <div class="table-responsive">
-            <table class="report-table" id="table1Grid">
-              <thead>
-                <tr>
-                  <th>क्र.</th>
-                  <th>विवरण</th>
-                  <th>मोटा</th>
-                  <th>पतला</th>
-                  <th>सरना</th>
-                  <th>योग</th>
-                </tr>
-              </thead>
-              <tbody id="table1Body"></tbody>
-            </table>
-          </div>
-        </div>
+function saveDraft(){
+  const a = {...ans}; delete a.photos; delete a.docs; delete a.coop_docs;
+  ls.set(DK, {step, ans:a});
+}
 
-        <!-- Points 1 to 8: Financial & Farmer Summary -->
-        <div class="card">
-          <div class="section-title"><span>2. राशि, ऋण वसूली एवं किसान विवरण (बिंदु 1 से 8)</span></div>
-          <div class="fin-grid" id="finSummaryGrid"></div>
-        </div>
+/* ============ 5. रूटिंग ============ */
+function route(v){
+  view = v;
+  try{ history.replaceState(null,"", v==="dash"?"#dashboard":"#form"); }catch(e){}
+  render();
+}
+$("#t-form").onclick = () => route("form");
+$("#t-dash").onclick = () => route("dash");
+$("#t-thm").onclick = () => {
+  const cur = document.documentElement.getAttribute("data-theme");
+  const nxt = cur === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", nxt);
+  ls.set("pacs_theme", nxt);
+};
+if(ls.get("pacs_theme")) document.documentElement.setAttribute("data-theme", ls.get("pacs_theme"));
 
-        <!-- Point 9: Bardana Details (Total) -->
-        <div class="card">
-          <div class="section-title"><span>9. बारदाना विवरण (खरीदी में उपयोग + जारी किये गये खाली बारदाने + वापस किये गए पी.डी.एस. बारदाने)</span></div>
-          <div class="table-responsive">
-            <table class="report-table" id="table9Grid">
-              <thead>
-                <tr>
-                  <th rowspan="2">क्र.</th>
-                  <th rowspan="2">बारदाना विवरण</th>
-                  <th colspan="5">खरीद वर्षवार नये जूट बारदाने</th>
-                  <th colspan="2">मिलर से</th>
-                  <th rowspan="2">सोसायटी का</th>
-                  <th rowspan="2">किसान से</th>
-                  <th rowspan="2">पी.डी.एस</th>
-                  <th rowspan="2">अन्य</th>
-                  <th rowspan="2">योग</th>
-                </tr>
-                <tr>
-                  <th>कॉलम 1 (-)</th>
-                  <th>कॉलम 2 (-)</th>
-                  <th>25-26</th>
-                  <th>26-27</th>
-                  <th>कुल बारदाने</th>
-                  <th>पुराना</th>
-                  <th>एक भर्ती जूट</th>
-                </tr>
-              </thead>
-              <tbody id="table9Body"></tbody>
-            </table>
-          </div>
-        </div>
+function render(){
+  $("#t-form").className = view === "form" ? "on" : "";
+  $("#t-dash").className = view === "dash" ? "on" : "";
+  if(view === "form"){ stopPoll(); renderForm(); }
+  else { renderDash(); if(unlocked && !demo) startPoll(); }
+}
 
-        <!-- Point 10: Bardana Details (Procurement Use) -->
-        <div class="card">
-          <div class="section-title"><span>10. बारदाना विवरण (खरीदी में उपयोग)</span></div>
-          <div class="table-responsive">
-            <table class="report-table" id="table10Grid">
-              <thead>
-                <tr>
-                  <th rowspan="2">क्र.</th>
-                  <th rowspan="2">बारदाना विवरण</th>
-                  <th colspan="5">खरीद वर्षवार नये जूट बारदाने</th>
-                  <th colspan="2">मिलर से</th>
-                  <th rowspan="2">सोसायटी का</th>
-                  <th rowspan="2">किसान से</th>
-                  <th rowspan="2">पी.डी.एस</th>
-                  <th rowspan="2">अन्य</th>
-                  <th rowspan="2">योग</th>
-                </tr>
-                <tr>
-                  <th>कॉलम 1 (-)</th>
-                  <th>कॉलम 2 (-)</th>
-                  <th>25-26</th>
-                  <th>26-27</th>
-                  <th>कुल बारदाने</th>
-                  <th>पुराना</th>
-                  <th>एक भर्ती जूट</th>
-                </tr>
-              </thead>
-              <tbody id="table10Body"></tbody>
-            </table>
-          </div>
-        </div>
+/* ============ 6. प्रपत्र एवं PACS लॉगिन गेट ============ */
+function visQ(p){ return Q.filter(q => q.p === p && (!q.show || q.show(ans))); }
 
-        <!-- Extra Fields for 55-Column Branch Excel Format -->
-        <div class="card">
-          <div class="section-title">
-            <span>11. रकबा समर्पण, कुल पंजीकृत कृषक, गतवर्ष पंजीकृत एवं KCC ISS पोर्टल एंट्री</span>
-            <span style="font-size:12.5px; color:var(--text-muted);">(ब्रांच की 55-कॉलम मास्टर Excel शीट के लिए)</span>
-          </div>
-          <div class="fin-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;">
-            <div class="form-group" style="margin:0;">
-              <label for="ext_rakbaSamarpanCount">रकबा समर्पण - संख्या</label>
-              <input type="number" step="1" id="ext_rakbaSamarpanCount" class="num-input ext-input" value="0" />
-            </div>
-            <div class="form-group" style="margin:0;">
-              <label for="ext_rakbaSamarpanArea">रकबा समर्पण - रकबा</label>
-              <input type="number" step="0.01" id="ext_rakbaSamarpanArea" class="num-input ext-input" value="0.00" />
-            </div>
-            <div class="form-group" style="margin:0;">
-              <label for="ext_totalRegFarmers">कुल पंजीकृत - कृषक</label>
-              <input type="number" step="1" id="ext_totalRegFarmers" class="num-input ext-input" value="0" />
-            </div>
-            <div class="form-group" style="margin:0;">
-              <label for="ext_totalRegArea">कुल पंजीकृत - रकबा</label>
-              <input type="number" step="0.01" id="ext_totalRegArea" class="num-input ext-input" value="0.00" />
-            </div>
-            <div class="form-group" style="margin:0;">
-              <label for="ext_lastYearRegFarmers">गतवर्ष कुल पंजीकृत - कृषक</label>
-              <input type="number" step="1" id="ext_lastYearRegFarmers" class="num-input ext-input" value="0" />
-            </div>
-            <div class="form-group" style="margin:0;">
-              <label for="ext_lastYearRegArea">गतवर्ष कुल पंजीकृत - रकबा</label>
-              <input type="number" step="0.01" id="ext_lastYearRegArea" class="num-input ext-input" value="0.00" />
-            </div>
-            <div class="form-group" style="margin:0;">
-              <label for="ext_kccIssCount">KCC ISS PORTAL ENTRY - संख्या</label>
-              <input type="number" step="1" id="ext_kccIssCount" class="num-input ext-input" value="0" />
-            </div>
-            <div class="form-group" style="margin:0;">
-              <label for="ext_kccIssAmount">KCC ISS PORTAL ENTRY - राशि (₹)</label>
-              <input type="number" step="0.01" id="ext_kccIssAmount" class="num-input ext-input" value="0.00" />
-            </div>
-            <div class="form-group" style="margin:0;">
-              <label for="ext_millerTransAmt">परिवहन मिलर्स को - राशि (₹)</label>
-              <input type="number" step="0.01" id="ext_millerTransAmt" class="num-input ext-input" value="0.00" />
-            </div>
-            <div class="form-group" style="margin:0;">
-              <label for="ext_sanghTransAmt">परिवहन विपणन संघ को - राशि (₹)</label>
-              <input type="number" step="0.01" id="ext_sanghTransAmt" class="num-input ext-input" value="0.00" />
-            </div>
-            <div class="form-group" style="margin:0;">
-              <label for="ext_shortageCal">SHORTAGE CAL.</label>
-              <input type="number" step="0.01" id="ext_shortageCal" class="num-input ext-input" value="0.00" />
-            </div>
-          </div>
-        </div>
+async function loadPacsRows(){
+  if(!API_OK || !pacsAuth) return;
+  pacsLoading = true;
+  try{
+    const j = await api("pacs_list", {branch: pacsAuth.branch, pacs: pacsAuth.pacs}, 25000);
+    pacsRows = (j.rows || []).sort((a,b) => b.ts - a.ts);
+  }catch(e){}
+  pacsLoading = false;
+}
 
-        <!-- Save & Reset Bar -->
-        <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
-          <button type="button" class="btn btn-outline" id="clearFormBtn">फॉर्म खाली करें</button>
-          <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <button type="submit" class="btn btn-success" id="saveReportBtn" style="padding:12px 28px; font-size:15.5px;">
-              ✅ डेटा एवं PDF कन्फर्म व सेव करें
-            </button>
-          </div>
-        </div>
-      </form>
-    </section>
-
-    <!-- ==================== 3. BRANCH OPERATOR DASHBOARD ==================== -->
-    <section id="branchView" class="hidden">
-      <div class="top-toolbar">
-        <div class="pacs-banner">
-          <span class="pacs-badge" id="branchHeaderTitle">🏦 ब्रांच लाइव डैशबोर्ड</span>
-          <span id="branchManagerPill" class="user-pill" style="background:var(--primary-light); color:var(--primary-dark); border-color:#93c5fd;">प्रबंधक: -</span>
-          <span id="cloudStatusBadge" class="badge badge-success">लोकल + क्लाउड सिंक</span>
-        </div>
-
-        <div class="date-picker-box">
-          <label for="dashboardDate" style="font-weight:700; font-size:14px;">दिनांक:</label>
-          <input type="date" id="dashboardDate" />
-          <button type="button" class="btn btn-outline btn-sm" id="refreshDashboardBtn">🔄 रिफ्रेश</button>
-          <button type="button" class="btn btn-primary btn-sm" id="viewBranchPacsPasswordsBtn">🔑 समिति पासवर्ड देखें</button>
-          <button type="button" class="btn btn-outline btn-sm" id="editBranchMgrBtn">👤 प्रबंधक अपडेट</button>
-          <button type="button" class="btn btn-success btn-sm" id="exportExcelBtn">📊 Excel Export (HO Mail)</button>
-          <button type="button" class="btn btn-warning btn-sm" id="openSheetSettingsBtn">⚙️ Google Sheet/Drive लिंक</button>
-        </div>
-      </div>
-
-      <!-- Summary KPIs -->
-      <div class="stats-row" id="dashboardStats"></div>
-
-      <!-- 12 PACS Submission Status -->
-      <div class="card">
-        <div class="section-title">
-          <span>समिति वार अपलोड स्थिति (किसने अपलोड किया / किसने नहीं किया)</span>
-          <span id="statusDateLabel" style="font-size:13px; color:var(--text-muted);"></span>
-        </div>
-        <div class="pacs-status-grid" id="pacsStatusGrid"></div>
-      </div>
-
-      <!-- Consolidated PACS-wise Table -->
-      <div class="card">
-        <div class="section-title">
-          <span>समिति वार अब तक धान खरीदी एवं व्यय राशि सारांश रिपोर्ट</span>
-        </div>
-        <div class="table-responsive">
-          <table class="report-table" id="branchSummaryTable">
-            <thead>
-              <tr>
-                <th>क्र.</th>
-                <th>समिति का नाम</th>
-                <th>स्थिति</th>
-                <th>मोटा (क्वि.)</th>
-                <th>पतला (क्वि.)</th>
-                <th>सरना (क्वि.)</th>
-                <th>कुल खरीदी (क्वि.)</th>
-                <th>कुल राशि (₹)</th>
-                <th>ऋण वसूली (₹)</th>
-                <th>शुद्ध भुगतान (₹)</th>
-                <th>किसान</th>
-                <th>उपलब्ध बारदाना</th>
-                <th>सुरक्षा व भंडारण व्यय (₹)</th>
-                <th>प्रासंगिक व्यय (₹)</th>
-                <th>कार्रवाई / PDF</th>
-              </tr>
-            </thead>
-            <tbody id="branchSummaryBody"></tbody>
-            <tfoot id="branchSummaryFoot"></tfoot>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 4. HO RAIPUR 360° MASTER DASHBOARD ==================== -->
-    <section id="hoView" class="hidden">
-      <div class="top-toolbar">
-        <div class="pacs-banner">
-          <span class="pacs-badge">🏛️ HO रायपुर 360° मास्टर डैशबोर्ड (जिला रायपुर)</span>
-          <span id="hoCloudBadge" class="badge badge-success">लाइव</span>
-        </div>
-
-        <div class="date-picker-box">
-          <label for="hoDate" style="font-weight:700; font-size:14px;">दिनांक:</label>
-          <input type="date" id="hoDate" />
-          <button type="button" class="btn btn-outline btn-sm" id="hoRefreshBtn">🔄 रिफ्रेश</button>
-          <button type="button" class="btn btn-primary btn-sm" id="hoViewAllPasswordsBtn">🔑 सभी शाखा व समिति पासवर्ड</button>
-          <button type="button" class="btn btn-success btn-sm" id="hoExportExcelBtn">📊 जिला Excel Export</button>
-          <button type="button" class="btn btn-warning btn-sm" id="hoSheetSettingsBtn">⚙️ Google लिंक</button>
-        </div>
-      </div>
-
-      <!-- 360° Filters -->
-      <div class="filter-360-bar">
-        <div class="form-group" style="margin:0;">
-          <label for="hoBranchFilter">शाखा फ़िल्टर (360°)</label>
-          <select id="hoBranchFilter" class="form-control">
-            <option value="all">सभी 14 शाखाएँ (जिला रायपुर)</option>
-          </select>
-        </div>
-        <div class="form-group" style="margin:0;">
-          <label for="hoStatusFilter">अपलोड स्थिति</label>
-          <select id="hoStatusFilter" class="form-control">
-            <option value="all">सभी (Uploaded + Pending)</option>
-            <option value="uploaded">केवल अपलोड (Uploaded)</option>
-            <option value="pending">केवल बाकी (Pending)</option>
-          </select>
-        </div>
-        <div class="form-group" style="margin:0;">
-          <label for="hoSearchInput">समिति / शाखा खोजें</label>
-          <input type="text" id="hoSearchInput" class="form-control" placeholder="नाम लिखकर खोजें..." />
-        </div>
+function renderPacsLogin(){
+  const selB = ss.get("lg_b") || "";
+  const pList = BRANCH_PACS[selB] || [];
+  app.innerHTML = `
+    <div class="card" style="max-width:680px;margin:10px auto;padding:28px">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+        <div class="logo" style="background:linear-gradient(135deg,var(--pr),var(--pr2));color:#fff;width:48px;height:48px;font-size:16px">PACS</div>
         <div>
-          <button type="button" class="btn btn-outline" id="hoResetFilterBtn" style="width:100%;">फ़िल्टर रीसेट करें</button>
+          <h2 style="margin:0">PACS कर्मचारी डेटा संग्रहण पोर्टल — जिला रायपुर</h2>
+          <small class="mu">सहायक पंजीयक (AR) कार्यालय · सहकारी संस्थाएँ · छत्तीसगढ़ शासन</small>
         </div>
       </div>
+      <div class="warn info" style="margin-bottom:18px;line-height:1.6">
+        <b>पोर्टल परिचय:</b> इस पोर्टल के माध्यम से जिले की सभी <b>14 बैंक शाखाओं</b> एवं <b>149 PACS समितियों</b> में कार्यरत समस्त कर्मचारियों की संपूर्ण सेवा, शैक्षणिक, वेतन व PDS दुकान संबंधी जानकारी संकलित की जा रही है। प्रत्येक समिति अपने <b>यूनिक पासवर्ड</b> से लॉगिन कर केवल अपनी समिति के कर्मचारियों का विवरण दर्ज एवं समीक्षा (Review) कर सकती है।
+      </div>
+      <div class="f">
+        <label for="lg-branch">1. जिला सहकारी केंद्रीय बैंक मर्या. रायपुर शाखा चुनें <span class="req">*</span></label>
+        <select id="lg-branch">
+          <option value="">-- बैंक शाखा चुनें (14 शाखाएँ) --</option>
+          ${BRANCHES.map(b=>`<option value="${esc(b)}" ${selB===b?"selected":""}>${esc(b)}</option>`).join("")}
+        </select>
+      </div>
+      <div class="f">
+        <label for="lg-pacs">2. अपनी PACS / समिति चुनें <span class="req">*</span></label>
+        <select id="lg-pacs" ${pList.length?"":"disabled"}>
+          <option value="">${pList.length ? `-- ${esc(selB)} शाखा की समिति चुनें (${pList.length}) --` : "-- पहले ऊपर बैंक शाखा चुनें --"}</option>
+          ${pList.map(p=>`<option value="${esc(p)}">${esc(p)}</option>`).join("")}
+        </select>
+      </div>
+      <div class="f">
+        <label for="lg-pw">3. समिति का यूनिक पासवर्ड दर्ज करें <span class="req">*</span></label>
+        <input type="password" id="lg-pw" placeholder="अपनी PACS का यूनिक पासवर्ड लिखें">
+      </div>
+      <button class="btn" id="lg-go" style="width:100%;padding:13px;font-size:15px">समिति पोर्टल खोलें →</button>
+    </div>`;
 
-      <!-- District KPIs -->
-      <div class="stats-row" id="hoKpiStats"></div>
+  $("#lg-branch").onchange = e => { ss.set("lg_b", e.target.value); renderPacsLogin(); };
+  $("#lg-go").onclick = async () => {
+    const b = $("#lg-branch").value.trim();
+    const p = $("#lg-pacs").value.trim();
+    const pass = $("#lg-pw").value.trim();
+    if(!b || !p) return toast("कृपया पहले बैंक शाखा और PACS चुनें");
+    if(!pass) return toast("कृपया समिति का यूनिक पासवर्ड दर्ज करें");
+    if(pass !== pacsPass(b, p)) return toast("गलत समिति पासवर्ड! कृपया सही पासवर्ड दर्ज करें।");
+    pacsAuth = {branch: b, pacs: p};
+    ss.set("pacs_auth", JSON.stringify(pacsAuth));
+    ans.branch = b; ans.pacs = p;
+    pacsMode = "form";
+    await loadPacsRows();
+    renderForm();
+  };
+  $("#lg-pw").onkeydown = e => { if(e.key==="Enter") $("#lg-go").click(); };
+}
 
-      <!-- Analytics Charts -->
-      <div class="charts-grid">
-        <div class="chart-card">
-          <h4>📊 शाखा-वार धान खरीदी तुलना (क्विंटल में)</h4>
-          <div class="chart-wrap"><canvas id="hoBranchBarChart"></canvas></div>
+function renderForm(){
+  if(!pacsAuth){ renderPacsLogin(); return; }
+  ans.branch = pacsAuth.branch;
+  ans.pacs = pacsAuth.pacs;
+
+  const topBar = `
+    <div class="card" style="margin-bottom:16px;padding:14px 18px;border-left:5px solid var(--ok)">
+      <div class="row sp">
+        <div>
+          <small class="mu">लॉगिन की गई समिति (सुरक्षित सत्र)</small>
+          <div style="font-size:17px;font-weight:700;color:var(--pr)">🏢 ${esc(pacsAuth.branch)} शाखा → ${esc(pacsAuth.pacs)} PACS</div>
         </div>
-        <div class="chart-card">
-          <h4>✅ जिला अपलोड प्रगति (149 समितियाँ)</h4>
-          <div class="chart-wrap"><canvas id="hoUploadPieChart"></canvas></div>
-        </div>
-        <div class="chart-card">
-          <h4>🌾 किस्म-वार खरीदी (मोटा / पतला / सरना)</h4>
-          <div class="chart-wrap"><canvas id="hoVarietyChart"></canvas></div>
+        <div class="row">
+          <button class="btn sm ${pacsMode==='form'?'':'g'}" id="pm-form">📝 नया कर्मचारी भरें</button>
+          <button class="btn sm ${pacsMode==='review'?'':'g'}" id="pm-rev">👁️ दर्ज प्रविष्टियाँ देखें (${pacsRows.length})</button>
+          <button class="btn sm g" id="pacs-out" style="color:var(--er)">लॉगआउट</button>
         </div>
       </div>
+    </div>`;
 
-      <!-- 14 Branch Cards -->
+  if(pacsMode === "review"){
+    app.innerHTML = topBar + `
       <div class="card">
-        <div class="section-title">
-          <span>🏢 सभी 14 शाखाओं के लाइव कार्ड (फ़िल्टर करने के लिए किसी भी शाखा पर क्लिक करें)</span>
-          <span id="hoSelectedBranchLabel" style="font-size:13px; color:var(--primary);"></span>
+        <div class="row sp" style="margin-bottom:12px">
+          <div>
+            <h2 style="margin:0">समिति की दर्ज प्रविष्टियाँ (Review)</h2>
+            <small class="mu">${esc(pacsAuth.branch)} → ${esc(pacsAuth.pacs)} में कुल <b>${pacsRows.length}</b> कर्मचारी दर्ज हो चुके हैं। *(सबमिट के बाद डेटा संपादन लॉक रहता है)*</small>
+          </div>
+          <button class="btn g sm" id="rev-ref">↻ रिफ्रेश</button>
         </div>
-        <div class="branch-cards-grid" id="hoBranchCardsGrid"></div>
-      </div>
-
-      <!-- Full 360° Consolidated PACS Table -->
-      <div class="card">
-        <div class="section-title">
-          <span>📋 जिला रायपुर — समिति-वार 360° लाइव रिपोर्ट तालिका</span>
-          <span id="hoTableCountLabel" style="font-size:13px; color:var(--text-muted);"></span>
-        </div>
-        <div class="table-responsive">
-          <table class="report-table">
-            <thead>
-              <tr>
-                <th>क्र.</th>
-                <th>शाखा</th>
-                <th>शाखा प्रबंधक / मो.</th>
-                <th>समिति (PACS)</th>
-                <th>स्थिति</th>
-                <th>मोटा (क्वि.)</th>
-                <th>पतला (क्वि.)</th>
-                <th>सरना (क्वि.)</th>
-                <th>कुल खरीदी (क्वि.)</th>
-                <th>कुल राशि (₹)</th>
-                <th>ऋण वसूली (₹)</th>
-                <th>शुद्ध भुगतान (₹)</th>
-                <th>किसान</th>
-                <th>उपलब्ध बारदाना</th>
-                <th>सुरक्षा व्यय (₹)</th>
-                <th>प्रासंगिक व्यय (₹)</th>
-                <th>कार्रवाई / PDF</th>
-              </tr>
-            </thead>
-            <tbody id="hoSummaryBody"></tbody>
-            <tfoot id="hoSummaryFoot"></tfoot>
+        <div class="tw">
+          <table>
+            <thead><tr><th>क्र.</th><th>कर्मचारी का नाम</th><th>पदनाम</th><th>नियुक्ति</th><th>मोबाइल</th><th>वेतन (₹)</th><th>दर्ज समय</th></tr></thead>
+            <tbody>
+              ${pacsRows.length ? pacsRows.map((r,i)=>`<tr data-rref="${esc(r.ref)}">
+                <td>${i+1}</td>
+                <td><b>${esc(r.emp_name)}</b><br><small class="mu">${esc(r.father_name)}</small></td>
+                <td>${esc(r.post)}</td>
+                <td>${esc(r.emp_type)}</td>
+                <td>${esc(r.mobile)}</td>
+                <td>₹${fmtN(r.salary)}</td>
+                <td>${fmtT(r.ts)}</td>
+              </tr>`).join("") : `<tr><td colspan="7" class="mu" style="text-align:center;padding:24px">${pacsLoading?"लोड हो रहा है...":"इस PACS के लिए अभी कोई कर्मचारी दर्ज नहीं हुआ है"}</td></tr>`}
+            </tbody>
           </table>
         </div>
-      </div>
-    </section>
+      </div>`;
+    $("#pm-form").onclick = () => { pacsMode="form"; renderForm(); };
+    $("#pm-rev").onclick = async () => { await loadPacsRows(); renderForm(); };
+    $("#rev-ref").onclick = async () => { await loadPacsRows(); toast("सूची अपडेट हुई"); renderForm(); };
+    $("#pacs-out").onclick = () => { pacsAuth=null; pacsRows=[]; ss.del("pacs_auth"); ans={status:"सक्रिय / कार्यरत"}; step=0; ls.del(DK); renderForm(); };
+    app.querySelectorAll("tbody tr[data-rref]").forEach(tr => tr.onclick = () => openDrawer(tr.dataset.rref, pacsRows, true));
+    return;
+  }
 
-  </main>
-
-  <!-- Footer on Every Page -->
-  <footer class="app-footer">
-    <div class="footer-inner">
-      <div class="footer-left">
-        © 2026-27 जिला सहकारी केंद्रीय बैंक मर्यादित रायपुर छ.ग. • अब तक धान खरीदी पोर्टल
+  if(doneRef){
+    app.innerHTML = topBar + `<div class="card ok">
+      <div class="ck">✓</div>
+      <h2>कर्मचारी विवरण सफलतापूर्वक जमा हो गया!</h2>
+      <p class="sub">संदर्भ क्रमांक: <b>${esc(doneRef)}</b></p>
+      <p class="mu">${API_OK ? "यह डेटा लाइव Google Sheet में दर्ज हो चुका है।" : "ऑफ़लाइन/टेस्ट मोड: डेटा स्थानीय कतार में सुरक्षित है।"}</p>
+      <div class="row" style="justify-content:center;margin-top:20px">
+        <button class="btn" id="same-pacs">+ इसी PACS का अगला कर्मचारी जोड़ें</button>
+        <button class="btn g" id="go-rev">👁️ दर्ज प्रविष्टियाँ देखें (${pacsRows.length})</button>
       </div>
-      <div class="footer-brand">
-        <img src="assets/yoogle-logo.png" alt="Yoogle.com" class="footer-logo-img" />
-        <span>Powered by <a href="https://yoogle.com" target="_blank" rel="noopener">Yoogle.com</a> • Yugal Verma | Mob: <a href="tel:6263777500">6263777500</a></span>
+    </div>`;
+    $("#pm-form").onclick = () => { doneRef=null; renderForm(); };
+    $("#pm-rev").onclick = async () => { doneRef=null; pacsMode="review"; await loadPacsRows(); renderForm(); };
+    $("#pacs-out").onclick = () => { pacsAuth=null; pacsRows=[]; doneRef=null; ss.del("pacs_auth"); ans={status:"सक्रिय / कार्यरत"}; step=0; ls.del(DK); renderForm(); };
+    $("#same-pacs").onclick = () => {
+      const keep = {branch:pacsAuth.branch, pacs:pacsAuth.pacs, samiti_pds_count:ans.samiti_pds_count, samiti_pds_shops:ans.samiti_pds_shops, samiti_pds_ids:ans.samiti_pds_ids, filled_by:ans.filled_by, status:"सक्रिय / कार्यरत"};
+      doneRef=null; ans=keep; step=0; errs={}; dupWarn=null; saveDraft(); renderForm();
+    };
+    $("#go-rev").onclick = async () => { doneRef=null; pacsMode="review"; await loadPacsRows(); renderForm(); };
+    return;
+  }
+
+  const qCount = getQ().length;
+  let banner = "";
+  if(!API_OK){
+    banner += `<div class="warn">⚠️ <b>Google Sheet लिंक नहीं है:</b> अभी यह फ़ॉर्म डेमो/ऑफ़लाइन मोड में है।</div>`;
+  }
+  if(qCount > 0 && API_OK){
+    banner += `<div class="warn info row sp"><span>ऑफ़लाइन कतार में <b>${qCount}</b> प्रविष्टियाँ प्रतीक्षारत हैं।</span><button class="btn sm" id="sync-btn">अभी सिंक करें</button></div>`;
+  }
+  if(dupWarn){
+    banner += `<div class="warn bad">⚠️ <b>संभावित डुप्लीकेट प्रविष्टि:</b> ${esc(dupWarn.emp_name)} (${esc(dupWarn.post)}) पहले से <b>${esc(dupWarn.pacs)}</b> में दर्ज हैं। कृपया जाँच लें।</div>`;
+  }
+
+  const stepper = `<div class="steps">${PARTS.map((t,i)=>`<div class="st ${i<step?"done":i===step?"on":""}" data-st="${i}">${i+1}. ${t}</div>`).join("")}</div>`;
+
+  const fields = visQ(step).map(q => renderField(q)).join("");
+
+  app.innerHTML = `
+    ${topBar}
+    ${banner}
+    <div class="card">
+      ${stepper}
+      <h2>भाग ${step+1}: ${PARTS[step]}</h2>
+      <p class="sub">कृपया सभी आवश्यक (<span class="req">*</span>) जानकारियाँ सही-सही भरें।</p>
+      <div id="qf">${fields}</div>
+      <div class="bar">
+        <button class="btn g" id="pv" ${step===0?"disabled":""}>← पिछला</button>
+        <button class="btn" id="nx">${step===PARTS.length-1?"विवरण जमा करें ✓":"अगला →"}</button>
+      </div>
+    </div>`;
+
+  $("#pm-form").onclick = () => { pacsMode="form"; renderForm(); };
+  $("#pm-rev").onclick = async () => { pacsMode="review"; await loadPacsRows(); renderForm(); };
+  $("#pacs-out").onclick = () => { pacsAuth=null; pacsRows=[]; ss.del("pacs_auth"); ans={status:"सक्रिय / कार्यरत"}; step=0; ls.del(DK); renderForm(); };
+  if($("#sync-btn")) $("#sync-btn").onclick = async () => { const n = await flushQ(); toast(n+" प्रविष्टियाँ सिंक हुईं"); renderForm(); };
+  app.querySelectorAll("[data-st]").forEach(el => el.onclick = () => {
+    const target = +el.dataset.st;
+    if(target < step){ collect(); step = target; renderForm(); }
+  });
+  $("#pv").onclick = () => { collect(); step = Math.max(0, step-1); renderForm(); window.scrollTo({top:0,behavior:"smooth"}); };
+  $("#nx").onclick = onNext;
+  wireFormEvents();
+}
+
+function renderField(q){
+  const v = ans[q.id] ?? "";
+  const err = errs[q.id] ? `<div class="em">${esc(errs[q.id])}</div>` : "";
+  const req = q.req ? `<span class="req">*</span>` : "";
+  const clsErr = errs[q.id] ? "err" : "";
+
+  if(q.id === "branch" && pacsAuth){
+    return `<div class="f"><label>${q.l}</label><input type="text" value="${esc(pacsAuth.branch)}" disabled style="opacity:.85;font-weight:600"></div>`;
+  }
+  if(q.t === "pacs_sel"){
+    if(pacsAuth){
+      return `<div class="f"><label>${q.l}</label><input type="text" value="${esc(pacsAuth.pacs)}" disabled style="opacity:.85;font-weight:600"></div>`;
+    }
+    const list = BRANCH_PACS[ans.branch] || [];
+    return `<div class="f">
+      <label for="f_pacs">${q.l} ${req}</label>
+      <select id="f_pacs" class="${clsErr}" ${list.length?"":"disabled"}>
+        <option value="">${list.length ? `-- ${esc(ans.branch)} शाखा की समिति चुनें (${list.length}) --` : "-- पहले ऊपर बैंक शाखा चुनें --"}</option>
+        ${list.map(o => `<option value="${esc(o)}" ${v===o?"selected":""}>${esc(o)}</option>`).join("")}
+      </select>
+      ${list.length ? `<small class="mu">${esc(ans.branch)} शाखा के अंतर्गत कुल ${list.length} समितियाँ उपलब्ध हैं।</small>` : ""}
+      ${err}
+    </div>`;
+  }
+  if(q.t === "pds_shops"){
+    if(!Array.isArray(ans.samiti_pds_shops) || !ans.samiti_pds_shops.length){
+      ans.samiti_pds_shops = [{name:"", id:"", salesman:""}];
+    }
+    const shops = ans.samiti_pds_shops;
+    return `<div class="f">
+      <div class="lb">${q.l} ${req}</div>
+      ${shops.map((s,i)=>`
+        <div style="background:var(--sf2);border:1.5px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:10px">
+          <div class="row sp" style="margin-bottom:8px">
+            <b style="font-size:13px;color:var(--pr)">PDS दुकान #${i+1}</b>
+            ${shops.length > 1 ? `<button type="button" class="btn g sm" data-rm-shop="${i}" style="padding:3px 9px;font-size:12px;color:var(--er)">✕ हटाएँ</button>` : ""}
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px">
+            <div><label style="font-size:12px;color:var(--mu)">दुकान का नाम <span class="req">*</span></label><input type="text" class="${clsErr&&!s.name?'err':''}" data-pds-i="${i}" data-pds-k="name" value="${esc(s.name)}" placeholder="दुकान का नाम"></div>
+            <div><label style="font-size:12px;color:var(--mu)">PDS दुकान ID <span class="req">*</span></label><input type="text" class="${clsErr&&!s.id?'err':''}" data-pds-i="${i}" data-pds-k="id" value="${esc(s.id)}" placeholder="उदा. 411001001"></div>
+            <div><label style="font-size:12px;color:var(--mu)">विक्रेता का नाम <span class="req">*</span></label><input type="text" class="${clsErr&&!s.salesman?'err':''}" data-pds-i="${i}" data-pds-k="salesman" value="${esc(s.salesman)}" placeholder="विक्रेता का नाम"></div>
+          </div>
+        </div>
+      `).join("")}
+      <div class="row sp" style="margin-top:6px">
+        <button type="button" class="btn sm" id="add-pds-shop" style="background:var(--ok);color:#fff">+ Add Shop (और दुकान जोड़ें)</button>
+        <small class="mu">दर्ज दुकानें: <b>${shops.length}</b> / ${esc(ans.samiti_pds_count || 1)}</small>
+      </div>
+      ${err}
+    </div>`;
+  }
+  if(q.t === "vikreta_shop"){
+    const shops = (Array.isArray(ans.samiti_pds_shops) ? ans.samiti_pds_shops : []).filter(s => s && (s.name || s.id || s.salesman));
+    const opts = shops.map((s,i) => {
+      const val = `${s.name||""}||${s.id||""}||${s.salesman||""}`;
+      const lbl = `${s.name || "दुकान "+(i+1)} (ID: ${s.id || "-"}) — विक्रेता: ${s.salesman || "-"}`;
+      return `<option value="${esc(val)}" ${v===val?"selected":""}>${esc(lbl)}</option>`;
+    }).join("");
+    return `<div class="f">
+      <label for="f_vikreta_shop">${q.l} ${req}</label>
+      <select id="f_vikreta_shop" class="${clsErr}" ${shops.length?"":"disabled"}>
+        <option value="">${shops.length ? `-- ऊपर दर्ज ${shops.length} दुकानों में से चुनें --` : "-- कृपया पहले ऊपर PDS दुकानों का विवरण भरें --"}</option>
+        ${opts}
+      </select>
+      ${!shops.length ? `<small class="mu" style="color:var(--wa)">ऊपर 'समिति द्वारा संचालित कुल PDS दुकानों की संख्या' में दुकान का नाम, ID व विक्रेता का नाम भरें, फिर यहाँ सूची दिखेगी।</small>` : ""}
+      ${err}
+    </div>`;
+  }
+  if(q.t === "sel"){
+    return `<div class="f">
+      <label for="f_${q.id}">${q.l} ${req}</label>
+      <select id="f_${q.id}" class="${clsErr}">
+        <option value="">-- चुनें --</option>
+        ${q.o.map(o => `<option value="${esc(o)}" ${v===o?"selected":""}>${esc(o)}</option>`).join("")}
+      </select>${err}
+    </div>`;
+  }
+  if(q.t === "rad"){
+    return `<div class="f">
+      <div class="lb">${q.l} ${req}</div>
+      <div class="opts">
+        ${q.o.map(o => `<label class="op"><input type="radio" name="f_${q.id}" value="${esc(o)}" ${v===o?"checked":""}><span>${esc(o)}</span></label>`).join("")}
+      </div>${err}
+    </div>`;
+  }
+  if(q.t === "ta"){
+    return `<div class="f"><label for="f_${q.id}">${q.l} ${req}</label><textarea id="f_${q.id}" rows="3" class="${clsErr}" placeholder="${esc(q.ph||"")}">${esc(v)}</textarea>${err}</div>`;
+  }
+  if(q.t === "photo"){
+    const ph = Array.isArray(ans.photos) ? ans.photos : [];
+    return `<div class="f">
+      <label>${q.l}</label>
+      <input type="file" id="ph-in" accept="image/*" multiple>
+      <div class="ph">${ph.map((src,i)=>`<div class="th"><img src="${src}"><button type="button" data-rmph="${i}">×</button></div>`).join("")}</div>
+    </div>`;
+  }
+  if(q.t === "doc" || q.t === "coop_doc"){
+    const key = q.t === "coop_doc" ? "coop_docs" : "docs";
+    const inId = q.t === "coop_doc" ? "coop-doc-in" : "doc-in";
+    const rmAttr = q.t === "coop_doc" ? "data-rmcdoc" : "data-rmdoc";
+    const docs = Array.isArray(ans[key]) ? ans[key] : [];
+    return `<div class="f">
+      <label>${q.l}</label>
+      <input type="file" id="${inId}" accept="image/*,application/pdf,.pdf" multiple>
+      <small class="mu">फोटो (JPG/PNG) अथवा PDF फ़ाइल (अधिकतम 2 फ़ाइलें) अपलोड कर सकते हैं।</small>
+      <div class="ph">${docs.map((d,i)=>`<div class="th" style="display:grid;place-items:center;background:var(--sf2);padding:4px;text-align:center">
+        ${(d.type||"").includes("pdf") ? `<div style="font-size:11px;font-weight:700;color:var(--er);word-break:break-word">📄 PDF<br><span style="font-weight:400;color:var(--tx)">${esc((d.name||"document.pdf").slice(0,18))}</span></div>` : `<img src="${d.data||d}">`}
+        <button type="button" ${rmAttr}="${i}">×</button>
+      </div>`).join("")}</div>
+    </div>`;
+  }
+  const itype = q.t === "num" ? "number" : q.t === "tel" ? "tel" : q.t === "date" ? "date" : "text";
+  const srv = q.id === "doj" && v ? calcService(v) : "";
+  return `<div class="f"><label for="f_${q.id}">${q.l} ${req}</label><input type="${itype}" id="f_${q.id}" class="${clsErr}" value="${esc(v)}" placeholder="${esc(q.ph||"")}">${srv?`<small class="mu" style="color:var(--ok);font-weight:600">कुल सेवा अवधि: ${esc(srv)}</small>`:""}${err}</div>`;
+}
+
+function wireFormEvents(){
+  // Radio / Select live dependency refresh
+  app.querySelectorAll("#qf input, #qf select, #qf textarea").forEach(el => {
+    el.addEventListener("change", () => {
+      collect();
+      if(el.id === "f_branch"){ ans.pacs = ""; saveDraft(); renderForm(); return; }
+      saveDraft();
+      if(el.id === "f_vikreta_shop"){
+        const parts = String(ans.vikreta_shop||"").split("||");
+        ans.pds_shop_name = parts[0] || "";
+        ans.pds_shop_id = parts[1] || "";
+        if(parts[2]) ans.emp_name = parts[2];
+        saveDraft();
+        return;
+      }
+      if(el.id === "f_doj" || el.id === "f_post" || el.id === "f_samiti_pds_count" || el.hasAttribute("data-pds-i") && (ans.post||"").includes("विक्रेता") || el.name === "f_extra_charge" || el.name === "f_prev_pacs_yn" || el.name === "f_coop_train" || el.name === "f_inquiry" || el.name === "f_sal_status" || el.name === "f_epf"){
+        renderForm();
+      }
+    });
+  });
+
+  // Photo upload with compression
+  const phi = $("#ph-in");
+  if(phi){
+    phi.onchange = async () => {
+      const files = [...phi.files].slice(0, 2);
+      const arr = Array.isArray(ans.photos) ? [...ans.photos] : [];
+      for(const f of files){
+        if(arr.length >= 2) break;
+        const b64 = await compressImg(f);
+        if(b64) arr.push(b64);
+      }
+      ans.photos = arr;
+      renderForm();
+    };
+  }
+  app.querySelectorAll("[data-rmph]").forEach(b => b.onclick = () => {
+    ans.photos.splice(+b.dataset.rmph, 1);
+    renderForm();
+  });
+
+  // Pay slip / Passbook & Coop Certificate upload (PDF or Image)
+  const wireDocUpload = (inId, key, rmAttr) => {
+    const doci = $(`#${inId}`);
+    if(doci){
+      doci.onchange = async () => {
+        const files = [...doci.files].slice(0, 2);
+        const arr = Array.isArray(ans[key]) ? [...ans[key]] : [];
+        for(const f of files){
+          if(arr.length >= 2) break;
+          if(f.type === "application/pdf" || /\.pdf$/i.test(f.name)){
+            if(f.size > 2400000){ toast("PDF फ़ाइल 2.4 MB से छोटी होनी चाहिए"); continue; }
+            const data = await readFileAsDataURL(f);
+            arr.push({name:f.name, type:"application/pdf", data});
+          }else if(f.type.startsWith("image/")){
+            const data = await compressImg(f);
+            if(data) arr.push({name:f.name, type:"image/jpeg", data});
+          }else{
+            toast("केवल Image या PDF फ़ाइल ही अपलोड करें");
+          }
+        }
+        ans[key] = arr;
+        renderForm();
+      };
+    }
+    app.querySelectorAll(`[${rmAttr}]`).forEach(b => b.onclick = () => {
+      ans[key].splice(+b.getAttribute(rmAttr), 1);
+      renderForm();
+    });
+  };
+  wireDocUpload("doc-in", "docs", "data-rmdoc");
+  wireDocUpload("coop-doc-in", "coop_docs", "data-rmcdoc");
+
+  // PDS Add / Remove Shop
+  const addShop = $("#add-pds-shop");
+  if(addShop){
+    addShop.onclick = () => {
+      collect();
+      if(!Array.isArray(ans.samiti_pds_shops)) ans.samiti_pds_shops = [];
+      ans.samiti_pds_shops.push({name:"", id:"", salesman:""});
+      saveDraft();
+      renderForm();
+    };
+  }
+  app.querySelectorAll("[data-rm-shop]").forEach(b => b.onclick = () => {
+    collect();
+    ans.samiti_pds_shops.splice(+b.dataset.rm_shop || +b.dataset.rmShop, 1);
+    saveDraft();
+    renderForm();
+  });
+}
+
+function readFileAsDataURL(file){
+  return new Promise(res => {
+    const r = new FileReader();
+    r.onload = e => res(e.target.result);
+    r.readAsDataURL(file);
+  });
+}
+
+function compressImg(file){
+  return new Promise(res => {
+    const img = new Image(), r = new FileReader();
+    r.onload = e => img.src = e.target.result;
+    img.onload = () => {
+      const max = 720;
+      let w = img.width, h = img.height;
+      if(w > max || h > max){ if(w>h){h=Math.round(h*max/w);w=max;}else{w=Math.round(w*max/h);h=max;} }
+      const c = document.createElement("canvas"); c.width = w; c.height = h;
+      c.getContext("2d").drawImage(img, 0, 0, w, h);
+      res(c.toDataURL("image/jpeg", 0.72));
+    };
+    r.readAsDataURL(file);
+  });
+}
+
+function collect(){
+  visQ(step).forEach(q => {
+    if(q.t === "photo" || q.t === "doc" || q.t === "coop_doc") return;
+    if(q.t === "pds_shops"){
+      const arr = [];
+      app.querySelectorAll("[data-pds-i]").forEach(inp => {
+        const idx = +inp.dataset.pdsI, key = inp.dataset.pdsK;
+        if(!arr[idx]) arr[idx] = {name:"", id:"", salesman:""};
+        arr[idx][key] = inp.value.trim();
+      });
+      ans.samiti_pds_shops = arr.length ? arr : (ans.samiti_pds_shops || [{name:"", id:"", salesman:""}]);
+      ans.samiti_pds_ids = ans.samiti_pds_shops.map((s,i)=>`${i+1}. ${s.name||'-'} (ID: ${s.id||'-'}, विक्रेता: ${s.salesman||'-'})`).join(" | ");
+      return;
+    }
+    if(q.t === "pacs"){ const el = $("#pacs-search"); if(el) ans.pacs = el.value.trim(); return; }
+    if(q.t === "rad"){
+      const c = app.querySelector(`input[name="f_${q.id}"]:checked`);
+      ans[q.id] = c ? c.value : "";
+      return;
+    }
+    const el = $(`#f_${q.id}`);
+    if(el) ans[q.id] = el.value.trim();
+  });
+  saveDraft();
+}
+
+function validate(){
+  errs = {};
+  visQ(step).forEach(q => {
+    if(q.t === "photo" || q.t === "doc" || q.t === "coop_doc") return;
+    if(q.t === "pds_shops"){
+      const shops = ans.samiti_pds_shops || [];
+      if(q.req && (!shops.length || shops.some(s => !s.name || !s.id || !s.salesman))){
+        errs[q.id] = "कृपया प्रत्येक PDS दुकान का नाम, ID और विक्रेता का नाम भरें";
+      }
+      return;
+    }
+    const v = String(ans[q.id] || "").trim();
+    if(q.req && !v){ errs[q.id] = "यह जानकारी आवश्यक है"; return; }
+    if(v && q.pat && !new RegExp(q.pat).test(v)){
+      errs[q.id] = q.id === "mobile" ? "कृपया सही 10 अंकों का मोबाइल नंबर लिखें" : "कृपया सही प्रारूप में भरें";
+    }
+  });
+  return Object.keys(errs).length === 0;
+}
+
+async function onNext(){
+  collect();
+  if(!validate()){ renderForm(); toast("कृपया लाल चिह्नित फ़ील्ड सही भरें"); return; }
+
+  // Step 1 पर मोबाइल से डुप्लीकेट जाँच
+  if(step === 1 && API_OK && ans._dupChk !== ans.mobile){
+    const nx = $("#nx"); nx.disabled = true; nx.textContent = "जाँच हो रही है...";
+    try{
+      const j = await api("check", {key:empKey(ans.pacs, ans.emp_name, ans.dob), mobile:ans.mobile}, 12000);
+      if(j.found) dupWarn = j.found;
+      else dupWarn = null;
+      ans._dupChk = ans.mobile;
+    }catch(e){}
+  }
+
+  if(step < PARTS.length - 1){
+    step++;
+    renderForm();
+    window.scrollTo({top:0,behavior:"smooth"});
+  }else{
+    await submitForm();
+  }
+}
+
+async function submitForm(){
+  if(busy) return;
+  busy = true;
+  const b = $("#nx"); if(b){ b.disabled = true; b.textContent = "जमा हो रहा है..."; }
+  const a = {...ans}; delete a._dupChk;
+  const photos = a.photos || []; delete a.photos;
+  const docs = a.docs || []; delete a.docs;
+  const coop_docs = a.coop_docs || []; delete a.coop_docs;
+  const ref = "PACS-" + new Date().toISOString().slice(2,10).replace(/-/g,"") + "-" + Math.random().toString(36).slice(2,6).toUpperCase();
+  const rec = {...a, ref, ts:Date.now(), key:empKey(a.pacs, a.emp_name, a.dob), np:photos.length, nd:docs.length, ncd:coop_docs.length};
+
+  let ok = false;
+  if(API_OK){
+    try{
+      const j = await api("submit", {rec, photos, docs, coop_docs}, 35000);
+      if(j.ok) ok = true;
+    }catch(e){}
+  }
+  if(!ok){
+    const q = getQ(); q.push({rec, photos, docs, coop_docs}); setQ(q);
+    toast(API_OK ? "नेटवर्क धीमा है — डेटा ऑफ़लाइन कतार में सुरक्षित किया गया" : "स्थानीय टेस्ट मोड में सुरक्षित");
+  }
+  ls.del(DK);
+  doneRef = ref;
+  busy = false;
+  if(pacsAuth) await loadPacsRows();
+  renderForm();
+}
+
+async function api(action, payload, ms=25000){
+  const c = new AbortController(), t = setTimeout(()=>c.abort(), ms);
+  try{
+    const r = await fetch(API_URL, {
+      method:"POST",
+      headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body:JSON.stringify({action, ...payload}),
+      signal:c.signal
+    });
+    const j = await r.json();
+    if(!j.ok) throw new Error(j.error || "server_error");
+    return j;
+  }finally{ clearTimeout(t); }
+}
+
+async function flushQ(){
+  if(!API_OK) return 0;
+  const q = getQ(); if(!q.length) return 0;
+  let sent = 0, rem = [];
+  for(const it of q){
+    try{ await api("submit", it, 25000); sent++; }catch(e){ rem.push(it); }
+  }
+  setQ(rem);
+  return sent;
+}
+
+/* ============ 7. लाइव मॉनिटरिंग डैशबोर्ड ============ */
+function renderDash(){
+  if(!unlocked && !demo){
+    app.innerHTML = `<div class="card" style="max-width:440px;margin:30px auto">
+      <h2>HO / AR मॉनिटरिंग डैशबोर्ड 🔒</h2>
+      <p class="sub">लाइव Google Sheet डेटा देखने के लिए पासवर्ड दर्ज करें।</p>
+      <div class="f">
+        <label for="pw-in">पासवर्ड</label>
+        <input type="password" id="pw-in" placeholder="HO पासवर्ड दर्ज करें">
+      </div>
+      <div class="row sp">
+        <button class="btn" id="pw-go">लॉगिन करें</button>
+        <button class="btn g sm" id="demo-go">डेमो डेटा देखें</button>
+      </div>
+    </div>`;
+    $("#pw-go").onclick = async () => {
+      const p = $("#pw-in").value.trim();
+      if(!p) return toast("पासवर्ड लिखें");
+      if(!API_OK) return toast("पहले Code.gs का API_URL सेट करें या डेमो देखें");
+      pw = p;
+      try{
+        await fetchRows();
+        unlocked = true;
+        ss.set("pacs_unl", "1"); ss.set("pacs_pw", pw);
+        startPoll();
+        renderDash();
+      }catch(e){
+        pw = "";
+        toast(e.message === "bad_password" ? "गलत पासवर्ड!" : "डेटा लोड नहीं हो सका");
+      }
+    };
+    $("#pw-in").onkeydown = e => { if(e.key==="Enter") $("#pw-go").click(); };
+    $("#demo-go").onclick = () => { demo = true; rows = demoRows(); renderDash(); };
+    return;
+  }
+
+  const R = demo ? rows : rows;
+  const filt = filterRows(R);
+
+  app.innerHTML = `
+    <div class="row sp" style="margin-bottom:14px">
+      <div>
+        <h2 style="margin:0">${demo ? "डेमो मॉनिटरिंग डैशबोर्ड" : '<span class="live"></span>लाइव PACS कर्मचारी डैशबोर्ड'}</h2>
+        <small class="mu">कुल दर्ज कर्मचारी: <b>${R.length}</b> · फ़िल्टर परिणाम: <b>${filt.length}</b>${lastSync && !demo ? ` · अंतिम अपडेट: <b>${new Date(lastSync).toLocaleTimeString("hi-IN")}</b>` : ""}</small>
+      </div>
+      <div class="row">
+        ${!demo ? `<button class="btn g sm" id="ref-btn">↻ लाइव रिफ्रेश</button>` : ""}
+        <button class="btn g sm" id="csv-btn">⬇ Excel/CSV डाउनलोड</button>
+        <button class="btn g sm" id="lock-btn">${demo ? "डेमो बंद करें" : "लॉक करें 🔒"}</button>
       </div>
     </div>
-  </footer>
 
-  <!-- Modal: Manual Paste Box -->
-  <div class="modal-backdrop" id="pasteModal">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3>📋 रिपोर्ट टेक्स्ट यहाँ पेस्ट करें (Ctrl+V)</h3>
-        <button type="button" class="btn btn-outline btn-sm" data-close="pasteModal">बंद करें</button>
-      </div>
-      <p style="font-size:13px; color:var(--text-muted); margin-bottom:10px;">
-        धान खरीदी सॉफ्टवेयर में Ctrl+A और Ctrl+C करने के बाद नीचे बॉक्स में क्लिक करके <strong>Ctrl+V</strong> दबाएँ और "डेटा भरें" पर क्लिक करें।
-      </p>
-      <textarea id="manualPasteTextarea" class="form-control" rows="10" placeholder="यहाँ Ctrl+V करें..."></textarea>
-      <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:14px;">
-        <button type="button" class="btn btn-primary" id="applyManualPasteBtn">फॉर्म में डेटा भरें</button>
-      </div>
+    <div class="sub-tabs">
+      <button class="${dashTab==='sum'?'on':''}" data-tab="sum">📊 सारांश (Overview)</button>
+      <button class="${dashTab==='live'?'on':''}" data-tab="live">🏢 शाखा व PACS लाइव रिपोर्ट</button>
+      <button class="${dashTab==='dir'?'on':''}" data-tab="dir">👥 कर्मचारी सूची (${filt.length})</button>
+      <button class="${dashTab==='cov'?'on':''}" data-tab="cov">📋 PACS कवरेज व लंबित (${PACS_LIST.length})</button>
+      <button class="${dashTab==='pwds'?'on':''}" data-tab="pwds">🔑 PACS पासवर्ड (${PACS_LIST.length})</button>
     </div>
-  </div>
 
-  <!-- Modal: View PACS Report Details -->
-  <div class="modal-backdrop" id="viewReportModal">
-    <div class="modal-box" style="max-width:960px;">
-      <div class="modal-header">
-        <h3 id="viewModalTitle">समिति रिपोर्ट विवरण</h3>
-        <button type="button" class="btn btn-outline btn-sm" data-close="viewReportModal">बंद करें</button>
+    <div id="dash-body"></div>
+  `;
+
+  app.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { dashTab = b.dataset.tab; renderDash(); });
+  if($("#ref-btn")) $("#ref-btn").onclick = async () => { await fetchRows(); toast("लाइव डेटा अपडेट किया गया"); renderDash(); };
+  $("#csv-btn").onclick = () => exportCSV(filt);
+  $("#lock-btn").onclick = () => { demo=false; unlocked=false; pw=""; ss.del("pacs_unl"); ss.del("pacs_pw"); stopPoll(); renderDash(); };
+
+  const body = $("#dash-body");
+  if(dashTab === "sum") renderSummary(body, R);
+  else if(dashTab === "live") renderBranchPacsReport(body, R);
+  else if(dashTab === "dir") renderDirectory(body, R, filt);
+  else if(dashTab === "cov") renderCoverage(body, R);
+  else renderPasswords(body);
+}
+
+function renderPasswords(el){
+  el.innerHTML = `
+    <div class="card">
+      <div class="row sp" style="margin-bottom:12px">
+        <div>
+          <h3 style="margin:0">सभी 149 PACS समितियों के यूनिक पासवर्ड</h3>
+          <small class="mu">प्रत्येक समिति को केवल उसका पासवर्ड साझा करें ताकि कोई दूसरी समिति डेटा न देख या भर सके।</small>
+        </div>
+        <button class="btn sm" id="pwd-csv">⬇ पासवर्ड सूची CSV डाउनलोड</button>
       </div>
-      <div id="viewModalContent"></div>
-    </div>
-  </div>
+      <div class="fg" style="max-width:520px">
+        <div><label>शाखा फ़िल्टर</label><select id="pb"><option value="">सभी शाखाएँ</option>${BRANCHES.map(b=>`<option ${F.branch===b?'selected':''}>${esc(b)}</option>`).join("")}</select></div>
+        <div><label>समिति खोजें</label><input type="text" id="pq" placeholder="PACS नाम लिखें..."></div>
+      </div>
+      <div class="tw" style="max-height:480px;overflow-y:auto">
+        <table>
+          <thead><tr><th>क्र.</th><th>बैंक शाखा</th><th>PACS समिति</th><th>यूनिक पासवर्ड</th></tr></thead>
+          <tbody id="pwd-tb"></tbody>
+        </table>
+      </div>
+    </div>`;
 
-  <!-- Modal: PDF Viewer & Print -->
-  <div class="modal-backdrop" id="pdfViewerModal">
-    <div class="modal-box" style="max-width:1000px; height:90vh; display:flex; flex-direction:column;">
-      <div class="modal-header">
-        <h3 id="pdfViewerTitle">📄 अपलोड की गई PDF रिपोर्ट</h3>
-        <div style="display:flex; gap:8px;">
-          <a id="pdfDownloadLink" href="#" target="_blank" download="report.pdf" class="btn btn-success btn-sm">⬇️ डाउनलोड / प्रिंट</a>
-          <button type="button" class="btn btn-outline btn-sm" data-close="pdfViewerModal">बंद करें</button>
+  const draw = () => {
+    const b = $("#pb").value, q = ($("#pq").value||"").toLowerCase();
+    const list = ALL_BRANCH_PACS.filter(x => (!b || x.branch===b) && (!q || x.pacs.toLowerCase().includes(q) || x.branch.toLowerCase().includes(q)));
+    $("#pwd-tb").innerHTML = list.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.branch)}</td><td><b>${esc(x.pacs)}</b></td><td><code style="background:var(--tint);padding:3px 8px;border-radius:6px;font-weight:700;color:var(--pr)">${esc(pacsPass(x.branch,x.pacs))}</code></td></tr>`).join("");
+  };
+  draw();
+  $("#pb").onchange = draw;
+  $("#pq").oninput = draw;
+  $("#pwd-csv").onclick = () => {
+    const csv = "\uFEFFक्र.,बैंक शाखा,PACS समिति,यूनिक पासवर्ड\n" + ALL_BRANCH_PACS.map((x,i)=>`${i+1},"${x.branch}","${x.pacs}","${pacsPass(x.branch,x.pacs)}"`).join("\n");
+    dl("pacs-unique-passwords-149.csv", csv);
+  };
+}
+
+function renderBranchPacsReport(el, R){
+  const bMap = new Map();
+  BRANCHES.forEach(b => bMap.set(b, {totalPacs: BRANCH_PACS[b].length, covered: new Set(), emps: 0, sal: 0}));
+  const pMap = new Map();
+  R.forEach(r => {
+    const b = r.branch || "अन्य";
+    if(!bMap.has(b)) bMap.set(b, {totalPacs: 0, covered: new Set(), emps: 0, sal: 0});
+    const bm = bMap.get(b);
+    if(r.pacs) bm.covered.add(r.pacs);
+    bm.emps++;
+    bm.sal += Number(r.salary)||0;
+
+    const pk = `${b}||${r.pacs||"-"}`;
+    if(!pMap.has(pk)) pMap.set(pk, {branch:b, pacs:r.pacs||"-", count:0, sal:0, lastTs:0, posts:new Set()});
+    const pm = pMap.get(pk);
+    pm.count++;
+    pm.sal += Number(r.salary)||0;
+    if(r.ts > pm.lastTs) pm.lastTs = r.ts;
+    if(r.post) pm.posts.add(r.post.split(" (")[0]);
+  });
+
+  const pRows = [...pMap.values()].filter(x => !F.branch || x.branch === F.branch).sort((a,b)=>b.lastTs - a.lastTs);
+
+  el.innerHTML = `
+    <div class="bgrid">
+      ${[...bMap.entries()].map(([b, d]) => {
+        const pct = d.totalPacs ? Math.round(d.covered.size*100/d.totalPacs) : 0;
+        return `<div class="bcard" data-bcard="${esc(b)}" style="${F.branch===b?'border-color:var(--pr);background:var(--tint)':''}">
+          <b>${esc(b)}</b>
+          <div class="bmeta"><span>PACS: <b>${d.covered.size}/${d.totalPacs}</b></span><span>कर्मचारी: <b>${d.emps}</b></span></div>
+          <div class="tr"><div style="width:${pct}%;background:var(--ok)"></div></div>
+        </div>`;
+      }).join("")}
+    </div>
+    <div class="card">
+      <div class="row sp" style="margin-bottom:12px">
+        <h3 style="margin:0">PACS-वार लाइव सबमिशन रिपोर्ट ${F.branch?`(${esc(F.branch)} शाखा)`:""}</h3>
+        ${F.branch?`<button class="btn g sm" id="clr-b">सभी शाखाएँ देखें</button>`:""}
+      </div>
+      <div class="tw">
+        <table>
+          <thead><tr><th>बैंक शाखा</th><th>PACS समिति</th><th>दर्ज कर्मचारी</th><th>पदनाम सारांश</th><th>मासिक वेतन (₹)</th><th>अंतिम सबमिशन</th>${!demo?"<th>कार्रवाई</th>":""}</tr></thead>
+          <tbody>
+            ${pRows.length ? pRows.map(x => `<tr data-bp="${esc(x.branch)}||${esc(x.pacs)}">
+              <td><b>${esc(x.branch)}</b></td>
+              <td>${esc(x.pacs)}</td>
+              <td><span class="pill" style="background:var(--pr)">${x.count} कर्मचारी</span></td>
+              <td style="white-space:normal;max-width:260px">${esc([...x.posts].join(", "))}</td>
+              <td>₹${fmtN(x.sal)}</td>
+              <td>${fmtT(x.lastTs)}</td>
+              ${!demo?`<td><button class="btn danger sm" data-delpacs="${esc(x.branch)}||${esc(x.pacs)}" style="padding:4px 10px;font-size:12px">🗑️ पूरा PACS हटाएँ</button></td>`:""}
+            </tr>`).join("") : `<tr><td colspan="${demo?6:7}" class="mu" style="text-align:center;padding:24px">अभी कोई सबमिशन प्राप्त नहीं हुआ है</td></tr>`}
+          </tbody>
+        </table>
+      </div>
+    </div>`;
+
+  el.querySelectorAll("[data-bcard]").forEach(c => c.onclick = () => {
+    const b = c.dataset.bcard;
+    F.branch = F.branch === b ? "" : b;
+    renderDash();
+  });
+  if($("#clr-b")) $("#clr-b").onclick = () => { F.branch = ""; renderDash(); };
+  el.querySelectorAll("[data-delpacs]").forEach(btn => btn.onclick = async (e) => {
+    e.stopPropagation();
+    const [b, p] = btn.dataset.delpacs.split("||");
+    if(!confirm(`क्या आप वाकई "${b} → ${p}" PACS के सभी कर्मचारियों का डेटा स्थायी रूप से हटाना चाहते हैं?`)) return;
+    try{
+      const j = await api("delete_pacs", {pw, branch:b, pacs:p}, 35000);
+      toast(`${p} PACS की ${j.count||0} प्रविष्टियाँ हटा दी गईं`);
+      await fetchRows();
+      renderDash();
+    }catch(err){ toast("हटाने में त्रुटि हुई"); }
+  });
+  el.querySelectorAll("tbody tr[data-bp]").forEach(tr => tr.onclick = () => {
+    const [b, p] = tr.dataset.bp.split("||");
+    F.branch = b; F.pacs = p; dashTab = "dir"; renderDash();
+  });
+}
+
+function renderSummary(el, R){
+  const pacsCovered = new Set(R.map(r => `${r.branch} → ${r.pacs}`)).size;
+  const pendingCount = PACS_LIST.filter(p => !R.some(r => `${r.branch} → ${r.pacs}` === p)).length;
+  const regCount = R.filter(r => (r.emp_type||"").startsWith("नियमित")).length;
+  const totalSal = R.reduce((s,r) => s + (Number(r.salary)||0), 0);
+  const pendSal = R.filter(r => r.sal_status === "लंबित (Pending) है").length;
+
+  el.innerHTML = `
+    <div class="kp">
+      <div class="k"><span>कुल पंजीकृत कर्मचारी</span><b>${fmtN(R.length)}</b><em>सक्रिय: ${R.filter(r=>r.status==="सक्रिय / कार्यरत").length}</em></div>
+      <div class="k"><span>कवर की गई PACS</span><b>${pacsCovered} / ${PACS_LIST.length}</b><em>लंबित PACS: ${pendingCount}</em></div>
+      <div class="k"><span>नियमित कर्मचारी</span><b>${regCount}</b><em>संविदा/अन्य: ${R.length - regCount}</em></div>
+      <div class="k"><span>कुल मासिक वेतन भार</span><b>₹${fmtN(totalSal)}</b><em>वेतन लंबित: ${pendSal}</em></div>
+    </div>
+    <div class="g2">
+      <div class="card"><h3>पदनाम के अनुसार कर्मचारी</h3>${bars(R, r=>r.post||"अन्य", "var(--c2)")}</div>
+      <div class="card"><h3>नियुक्ति प्रकार</h3>${bars(R, r=>r.emp_type||"अन्य", "var(--c1)")}</div>
+      <div class="card"><h3>शाखा के अनुसार वितरण</h3>${bars(R, r=>r.branch||"अन्य", "var(--c4)")}</div>
+      <div class="card"><h3>शैक्षणिक एवं कंप्यूटर योग्यता</h3>${bars(R, r=>r.edu||"अन्य", "var(--c3)")}</div>
+    </div>`;
+}
+
+function bars(R, fn, color){
+  const map = new Map();
+  R.forEach(r => { const k = fn(r); map.set(k, (map.get(k)||0)+1); });
+  const arr = [...map.entries()].sort((a,b)=>b[1]-a[1]);
+  const max = arr[0]?.[1] || 1;
+  if(!arr.length) return `<p class="mu">कोई डेटा उपलब्ध नहीं</p>`;
+  return arr.map(([k,v]) => `
+    <div class="br">
+      <span title="${esc(k)}">${esc(k)}</span>
+      <div class="tr"><div style="width:${Math.round(v*100/max)}%;background:${color}"></div></div>
+      <b>${v}</b>
+    </div>`).join("");
+}
+
+function filterRows(R){
+  return R.filter(r => {
+    if(F.branch && r.branch !== F.branch) return false;
+    if(F.pacs && r.pacs !== F.pacs) return false;
+    if(F.post && r.post !== F.post) return false;
+    if(F.emp_type && r.emp_type !== F.emp_type) return false;
+    if(F.status && r.status !== F.status) return false;
+    if(F.sal_status && r.sal_status !== F.sal_status) return false;
+    if(F.edu && r.edu !== F.edu) return false;
+    if(F.q){
+      const q = F.q.toLowerCase();
+      const hay = `${r.emp_name} ${r.father_name} ${r.branch} ${r.pacs} ${r.mobile} ${r.post} ${r.samiti_pds_ids||""} ${r.pds_shop_name||""} ${r.pds_shop_id||""}`.toLowerCase();
+      if(!hay.includes(q)) return false;
+    }
+    return true;
+  }).sort((a,b) => (a[F.sk] > b[F.sk] ? 1 : -1) * F.sd);
+}
+
+function renderDirectory(el, R, filt){
+  const pacsOpts = F.branch ? (BRANCH_PACS[F.branch]||[]) : [...new Set(R.map(r=>r.pacs).filter(Boolean))].sort();
+  const hasF = F.branch||F.pacs||F.post||F.emp_type||F.status||F.sal_status||F.edu||F.q;
+  el.innerHTML = `
+    <div class="card">
+      <div class="fg">
+        <div><label>खोजें (नाम/मोबाइल/PDS)</label><input type="text" id="fq" value="${esc(F.q)}" placeholder="नाम, मोबाइल या PDS..."></div>
+        <div><label>बैंक शाखा</label><select id="fb"><option value="">सभी शाखाएँ</option>${BRANCHES.map(x=>`<option ${F.branch===x?"selected":""}>${esc(x)}</option>`).join("")}</select></div>
+        <div><label>PACS समिति</label><select id="fp"><option value="">सभी PACS</option>${pacsOpts.map(x=>`<option ${F.pacs===x?"selected":""}>${esc(x)}</option>`).join("")}</select></div>
+        <div><label>पदनाम</label><select id="fpo"><option value="">सभी पदनाम</option>${POSTS.map(x=>`<option ${F.post===x?"selected":""}>${esc(x)}</option>`).join("")}</select></div>
+        <div><label>नियुक्ति प्रकार</label><select id="fet"><option value="">सभी</option>${EMP_TYPES.map(x=>`<option ${F.emp_type===x?"selected":""}>${esc(x)}</option>`).join("")}</select></div>
+        <div><label>कार्यरत स्थिति</label><select id="fst"><option value="">सभी</option>${STATUSES.map(x=>`<option ${F.status===x?"selected":""}>${esc(x)}</option>`).join("")}</select></div>
+        <div><label>वेतन स्थिति</label><select id="fsal"><option value="">सभी</option>${SAL_STATUS.map(x=>`<option ${F.sal_status===x?"selected":""}>${esc(x)}</option>`).join("")}</select></div>
+        <div><label>शैक्षणिक योग्यता</label><select id="fedu"><option value="">सभी</option>${EDUS.map(x=>`<option ${F.edu===x?"selected":""}>${esc(x)}</option>`).join("")}</select></div>
+      </div>
+      ${hasF ? `<div style="margin-bottom:10px"><button class="btn g sm" id="f-rst">✕ सभी फ़िल्टर साफ़ करें</button></div>` : ""}
+      <div class="tw">
+        <table>
+          <thead><tr>
+            <th>कर्मचारी का नाम</th><th>शाखा → PACS</th><th>पदनाम</th><th>सेवा अवधि</th><th>नियुक्ति</th><th>मोबाइल</th><th>वेतन (₹)</th><th>स्थिति</th>
+          </tr></thead>
+          <tbody>
+            ${filt.length ? filt.map(r => `<tr data-ref="${esc(r.ref)}">
+              <td><b>${esc(r.emp_name)}</b><br><small class="mu">${esc(r.father_name)}</small></td>
+              <td><small class="mu">${esc(r.branch||"-")}</small><br><b>${esc(r.pacs)}</b></td>
+              <td>${esc(r.post)}</td>
+              <td>${esc(calcService(r.doj)||"-")}</td>
+              <td>${esc(r.emp_type)}</td>
+              <td>${esc(r.mobile)}</td>
+              <td>₹${fmtN(r.salary)}<br><small style="color:${r.sal_status==='लंबित (Pending) है'?'var(--er)':'var(--ok)'}">${r.sal_status==='लंबित (Pending) है'?`लंबित (${r.sal_pending_m||'?'} माह)`:'नियमित'}</small></td>
+              <td><span class="pill" style="background:${r.status==='सक्रिय / कार्यरत'?'var(--ok)':'var(--wa)'}">${esc(r.status)}</span></td>
+            </tr>`).join("") : `<tr><td colspan="8" class="mu" style="text-align:center;padding:24px">कोई कर्मचारी रिकॉर्ड नहीं मिला</td></tr>`}
+          </tbody>
+        </table>
+      </div>
+    </div>`;
+
+  $("#fq").oninput = e => { F.q = e.target.value; renderDirectory(el, R, filterRows(R)); };
+  $("#fb").onchange = e => { F.branch = e.target.value; F.pacs = ""; renderDash(); };
+  $("#fp").onchange = e => { F.pacs = e.target.value; renderDash(); };
+  $("#fpo").onchange = e => { F.post = e.target.value; renderDash(); };
+  $("#fet").onchange = e => { F.emp_type = e.target.value; renderDash(); };
+  $("#fst").onchange = e => { F.status = e.target.value; renderDash(); };
+  $("#fsal").onchange = e => { F.sal_status = e.target.value; renderDash(); };
+  $("#fedu").onchange = e => { F.edu = e.target.value; renderDash(); };
+  if($("#f-rst")) $("#f-rst").onclick = () => { F.branch="";F.pacs="";F.post="";F.emp_type="";F.status="";F.sal_status="";F.edu="";F.q=""; renderDash(); };
+  el.querySelectorAll("tbody tr[data-ref]").forEach(tr => tr.onclick = () => openDrawer(tr.dataset.ref, R));
+}
+
+function renderCoverage(el, R){
+  const counts = new Map();
+  R.forEach(r => { const k = `${r.branch} → ${r.pacs}`; counts.set(k, (counts.get(k)||0)+1); });
+  const pending = PACS_LIST.filter(p => !counts.has(p));
+  const done = PACS_LIST.filter(p => counts.has(p)).map(p => [p, counts.get(p)]).sort((a,b)=>b[1]-a[1]);
+
+  el.innerHTML = `
+    <div class="g2">
+      <div class="card">
+        <div class="row sp" style="margin-bottom:10px">
+          <h3>प्रविष्टि प्राप्त PACS (${done.length})</h3>
+        </div>
+        <div class="tw" style="max-height:420px;overflow-y:auto">
+          <table><thead><tr><th>PACS समिति का नाम</th><th>कर्मचारी संख्या</th></tr></thead>
+          <tbody>${done.map(([p,c])=>`<tr><td>${esc(p)}</td><td><b>${c}</b></td></tr>`).join("") || `<tr><td colspan="2" class="mu">अभी कोई नहीं</td></tr>`}</tbody></table>
         </div>
       </div>
-      <iframe id="pdfViewerFrame" style="flex:1; width:100%; border:1px solid #cbd5e1; border-radius:8px;"></iframe>
+      <div class="card">
+        <div class="row sp" style="margin-bottom:10px">
+          <h3>लंबित PACS — 0 कर्मचारी (${pending.length})</h3>
+          <button class="btn g sm" id="pend-csv">⬇ लंबित सूची CSV</button>
+        </div>
+        <div class="tw" style="max-height:420px;overflow-y:auto">
+          <table><thead><tr><th>क्र.</th><th>लंबित PACS समिति का नाम</th></tr></thead>
+          <tbody>${pending.map((p,i)=>`<tr><td>${i+1}</td><td>${esc(p)}</td></tr>`).join("")}</tbody></table>
+        </div>
+      </div>
+    </div>`;
+
+  $("#pend-csv").onclick = () => {
+    const csv = "\uFEFFक्र.,PACS समिति का नाम\n" + pending.map((p,i)=>`${i+1},"${p.replace(/"/g,'""')}"`) .join("\n");
+    dl("pending-pacs-list.csv", csv);
+  };
+}
+
+function openDrawer(ref, R, readOnly=false){
+  const r = R.find(x => x.ref === ref);
+  if(!r) return;
+  const photos = (Array.isArray(r.photos)?r.photos:[]).map((id,i)=>`<a href="https://drive.google.com/file/d/${id}/view" target="_blank" class="btn g sm">फोटो ${i+1} देखें ↗</a>`).join(" ");
+  const docs = (Array.isArray(r.docs)?r.docs:[]).map((id,i)=>`<a href="https://drive.google.com/file/d/${id}/view" target="_blank" class="btn g sm">पे स्लिप / पासबुक ${i+1} ↗</a>`).join(" ");
+  const cdocs = (Array.isArray(r.coop_docs)?r.coop_docs:[]).map((id,i)=>`<a href="https://drive.google.com/file/d/${id}/view" target="_blank" class="btn g sm">प्रशिक्षण प्रमाण पत्र ${i+1} ↗</a>`).join(" ");
+  const items = Q.filter(q => q.t !== "photo" && q.t !== "doc" && q.t !== "coop_doc").map(q => {
+    const val = q.t === "pds_shops" ? (r.samiti_pds_ids || "-") : q.t === "vikreta_shop" ? (r.pds_shop_name ? `${r.pds_shop_name} (ID: ${r.pds_shop_id||"-"})` : "-") : (r[q.id] || "-");
+    return `<div class="qa"><small>${esc(q.l)}</small><div>${esc(val)}</div></div>`;
+  }).join("");
+
+  $("#dr-host").innerHTML = `<div class="dr-bg" id="dr-bg">
+    <div class="dr">
+      <div class="row sp" style="margin-bottom:12px">
+        <h2 style="margin:0">${esc(r.emp_name)}</h2>
+        <button class="btn g sm" id="dr-cl">✕ बंद करें</button>
+      </div>
+      <p class="mu">संदर्भ: <b>${esc(r.ref)}</b> · दर्ज समय: ${fmtT(r.ts)}${r.doj?` · सेवा अवधि: <b>${esc(calcService(r.doj))}</b>`:""}</p>
+      ${(photos || docs || cdocs) ? `<div class="row" style="margin-bottom:12px">${photos} ${docs} ${cdocs}</div>` : ""}
+      ${items}
+      ${(!demo && !readOnly) ? `<div class="row sp" style="margin-top:18px"><button class="btn danger sm" id="dr-del">प्रविष्टि हटाएँ</button></div>` : ""}
     </div>
-  </div>
+  </div>`;
 
-  <!-- Modal: Google Sheets & Drive Sync Settings -->
-  <div class="modal-backdrop" id="sheetSettingsModal">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3>⚙️ Google Sheet व Drive लाइव सिंक सेटिंग</h3>
-        <button type="button" class="btn btn-outline btn-sm" data-close="sheetSettingsModal">बंद करें</button>
-      </div>
-      <p style="font-size:13.5px; color:var(--text-muted); margin-bottom:12px;">
-        सभी समितियों का डेटा Google Sheet में और अपलोड की गई PDF फाइलें Google Drive में सेव करने के लिए अपनी Google Apps Script Web App URL यहाँ पेस्ट करें।
-      </p>
-      <div class="form-group">
-        <label for="googleScriptUrlInput">Google Apps Script Web App URL</label>
-        <input type="url" id="googleScriptUrlInput" class="form-control" placeholder="https://script.google.com/macros/s/...../exec" />
-      </div>
-      <div style="display:flex; justify-content:flex-end; gap:10px;">
-        <button type="button" class="btn btn-primary" id="saveSheetSettingsBtn">सेटिंग सेव करें</button>
-      </div>
-    </div>
-  </div>
+  $("#dr-cl").onclick = () => $("#dr-host").innerHTML = "";
+  $("#dr-bg").onclick = e => { if(e.target.id === "dr-bg") $("#dr-host").innerHTML = ""; };
+  if($("#dr-del")) $("#dr-del").onclick = async () => {
+    if(!confirm("क्या आप वाकई यह कर्मचारी रिकॉर्ड स्थायी रूप से हटाना चाहते हैं?")) return;
+    try{
+      await api("delete", {pw, ref:r.ref}, 25000);
+      $("#dr-host").innerHTML = "";
+      toast("प्रविष्टि हटा दी गई");
+      await fetchRows();
+      renderDash();
+    }catch(e){ toast("हटाने में त्रुटि हुई"); }
+  };
+}
 
-  <!-- Modal: Branch PACS Passwords -->
-  <div class="modal-backdrop" id="pacsPasswordModal">
-    <div class="modal-box" style="max-width:700px;">
-      <div class="modal-header">
-        <h3 id="pacsPwdModalTitle">🔑 समिति (PACS) लॉगिन पासवर्ड सूची</h3>
-        <button type="button" class="btn btn-outline btn-sm" data-close="pacsPasswordModal">बंद करें</button>
-      </div>
-      <div id="pacsPwdModalBody"></div>
-    </div>
-  </div>
+function exportCSV(filt){
+  const driveLinks = arr => (Array.isArray(arr) ? arr : []).map(id => `https://drive.google.com/file/d/${id}/view`).join(" | ");
+  const cols = [
+    ["संदर्भ क्रमांक", r=>r.ref],
+    ["दर्ज समय", r=>fmtT(r.ts)],
+    ["बैंक शाखा", r=>r.branch],
+    ["PACS समिति", r=>r.pacs],
+    ["कुल PDS दुकान संख्या", r=>r.samiti_pds_count],
+    ["PDS दुकानों का विवरण", r=>r.samiti_pds_ids],
+    ["पदनाम", r=>r.post],
+    ["विक्रेता PDS दुकान नाम", r=>r.pds_shop_name],
+    ["विक्रेता PDS दुकान ID", r=>r.pds_shop_id],
+    ["नियुक्ति प्रकार", r=>r.emp_type],
+    ["कार्यरत स्थिति", r=>r.status],
+    ["कर्मचारी का पूरा नाम", r=>r.emp_name],
+    ["पिता / पति का नाम", r=>r.father_name],
+    ["जन्म तिथि", r=>r.dob],
+    ["लिंग", r=>r.gender],
+    ["वर्ग / श्रेणी", r=>r.caste],
+    ["मोबाइल नंबर", r=>r.mobile],
+    ["वैकल्पिक मोबाइल", r=>r.alt_mobile],
+    ["आधार नंबर", r=>r.aadhaar],
+    ["पैन नंबर", r=>r.pan],
+    ["पूरा पता", r=>r.address],
+    ["प्रथम नियुक्ति तिथि", r=>r.doj],
+    ["कुल सेवा अवधि", r=>calcService(r.doj)],
+    ["अतिरिक्त प्रभार", r=>r.extra_charge],
+    ["अतिरिक्त प्रभार समिति", r=>r.extra_pacs],
+    ["पूर्व में अन्य PACS कार्य", r=>r.prev_pacs_yn],
+    ["पूर्व PACS का नाम", r=>r.prev_pacs_name],
+    ["विभागीय जाँच / निलंबन", r=>r.inquiry],
+    ["जाँच विवरण", r=>r.inquiry_det],
+    ["उच्चतम शैक्षणिक योग्यता", r=>r.edu],
+    ["कंप्यूटर योग्यता", r=>r.comp_edu],
+    ["सहकारी प्रशिक्षण", r=>r.coop_train],
+    ["सहकारी प्रशिक्षण प्रमाण पत्र लिंक", r=>driveLinks(r.coop_docs)],
+    ["वर्तमान मासिक वेतन (₹)", r=>r.salary],
+    ["पे स्लिप / पासबुक लिंक", r=>driveLinks(r.docs)],
+    ["वेतन भुगतान स्थिति", r=>r.sal_status],
+    ["लंबित माह", r=>r.sal_pending_m],
+    ["अंतिम वेतन भुगतान", r=>r.last_sal_date],
+    ["बैंक का नाम व शाखा", r=>r.bank_name],
+    ["बैंक खाता क्रमांक", r=>r.acc_no],
+    ["IFSC कोड", r=>r.ifsc],
+    ["EPF / PF लागू", r=>r.epf],
+    ["UAN / PF नंबर", r=>r.uan],
+    ["ESIC / बीमा लागू", r=>r.esic],
+    ["कर्मचारी फोटो लिंक", r=>driveLinks(r.photos)],
+    ["जानकारी भरने वाला", r=>r.filled_by],
+    ["विशेष टिप्पणी", r=>r.remarks]
+  ];
+  const head = cols.map(c => `"${c[0].replace(/"/g,'""')}"`).join(",");
+  const body = filt.map(r => cols.map(c => `"${String(c[1](r)??"").replace(/"/g,'""')}"`).join(",")).join("\n");
+  dl(`pacs-employees-complete-${new Date().toISOString().slice(0,10)}.csv`, "\uFEFF" + head + "\n" + body);
+}
 
-  <!-- Modal: Edit Branch Manager Name & Mobile -->
-  <div class="modal-backdrop" id="branchMgrModal">
-    <div class="modal-box" style="max-width:480px;">
-      <div class="modal-header">
-        <h3 id="mgrModalTitle">👤 शाखा प्रबंधक विवरण अपडेट</h3>
-        <button type="button" class="btn btn-outline btn-sm" data-close="branchMgrModal">बंद करें</button>
-      </div>
-      <div class="form-group">
-        <label for="mgrNameInput">शाखा प्रबंधक का नाम</label>
-        <input type="text" id="mgrNameInput" class="form-control" placeholder="प्रबंधक का नाम लिखें" />
-      </div>
-      <div class="form-group">
-        <label for="mgrMobileInput">मोबाइल नंबर</label>
-        <input type="tel" id="mgrMobileInput" class="form-control" placeholder="10 अंकों का मोबाइल नंबर" />
-      </div>
-      <div style="display:flex; justify-content:flex-end; gap:10px;">
-        <button type="button" class="btn btn-primary" id="saveBranchMgrBtn">सेव करें</button>
-      </div>
-    </div>
-  </div>
+function dl(name, data){
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([data], {type:"text/csv;charset=utf-8"}));
+  a.download = name; a.click();
+}
 
-  <!-- Modal: HO All Branches & PACS Passwords Directory -->
-  <div class="modal-backdrop" id="hoAllPasswordsModal">
-    <div class="modal-box" style="max-width:980px;">
-      <div class="modal-header">
-        <h3>🔐 HO एडमिन — सभी 14 शाखाओं एवं समितियों के पासवर्ड व प्रबंधक विवरण</h3>
-        <button type="button" class="btn btn-outline btn-sm" data-close="hoAllPasswordsModal">बंद करें</button>
-      </div>
-      <div id="hoAllPwdBody"></div>
-    </div>
-  </div>
+async function fetchRows(){
+  if(!API_OK || !pw) return;
+  const j = await api("list", {pw}, 40000);
+  rows = (j.rows || []).sort((a,b) => b.ts - a.ts);
+  loaded = true;
+  lastSync = Date.now();
+}
+function startPoll(){ stopPoll(); pollT = setInterval(()=>{ if(view==="dash"&&unlocked&&!demo&&!document.hidden) fetchRows().then(renderDash).catch(()=>{}); }, 15000); }
+function stopPoll(){ clearInterval(pollT); pollT = null; }
 
-  <div class="toast" id="toastMsg"></div>
+function demoRows(){
+  return [
+    {ref:"PACS-DEMO-01",ts:Date.now()-86400000,branch:"आरंग",pacs:"भनसोज",samiti_pds_count:"2",samiti_pds_ids:"411001001, 411001002",post:"समिति प्रबंधक (बैंक संवर्ग / Cadre)",emp_type:"नियमित (Regular)",status:"सक्रिय / कार्यरत",emp_name:"रमेश कुमार वर्मा",father_name:"श्री मोहन लाल वर्मा",dob:"1982-05-14",gender:"पुरुष",caste:"अन्य पिछड़ा वर्ग (OBC)",mobile:"9826100001",edu:"स्नातक (Graduate)",comp_edu:"PGDCA",salary:"28500",sal_status:"नियमित प्राप्त हो रहा है",filled_by:"सहायक निरीक्षक"},
+    {ref:"PACS-DEMO-02",ts:Date.now()-43200000,branch:"अभनपुर",pacs:"अभनपुर",samiti_pds_count:"1",samiti_pds_ids:"411002011",post:"लिपिक सह कंप्यूटर ऑपरेटर (Lipik sah Computer Operator)",emp_type:"संविदा (Contractual)",status:"सक्रिय / कार्यरत",emp_name:"सुनीता साहू",father_name:"श्री राजेंद्र साहू",dob:"1995-08-22",gender:"महिला",caste:"अन्य पिछड़ा वर्ग (OBC)",mobile:"9826100002",edu:"स्नातकोत्तर (Post Graduate)",comp_edu:"PGDCA",salary:"14500",sal_status:"लंबित (Pending) है",sal_pending_m:"2",filled_by:"समिति प्रबंधक"},
+    {ref:"PACS-DEMO-03",ts:Date.now()-12000000,branch:"तिल्दा",pacs:"तिल्दा",samiti_pds_count:"3",samiti_pds_ids:"411003005, 411003006, 411003007",post:"विक्रेता / सेल्समेन (Salesman)",pds_shop_name:"शासकीय उचित मूल्य दुकान तिल्दा",pds_shop_id:"411003005",emp_type:"दैनिक वेतनभोगी (Daily Wage)",status:"सक्रिय / कार्यरत",emp_name:"दीपक कुमार यादव",father_name:"श्री रामेश्वर यादव",dob:"1990-11-03",gender:"पुरुष",caste:"अन्य पिछड़ा वर्ग (OBC)",mobile:"9826100003",edu:"12वीं",comp_edu:"DCA",salary:"11000",sal_status:"नियमित प्राप्त हो रहा है",filled_by:"सहायक निरीक्षक"}
+  ];
+}
 
-  <script src="config.js"></script>
-  <script src="parser.js"></script>
-  <script src="app.js"></script>
+/* ============ 8. शुरुआत ============ */
+(function init(){
+  const d = ls.get(DK);
+  if(d && d.ans){ ans = d.ans; step = d.step || 0; }
+  if(pacsAuth) loadPacsRows().then(()=>{ if(view==="form" && pacsMode==="review") renderForm(); });
+  render();
+  if(API_OK) flushQ();
+})();
+</script>
 </body>
 </html>
